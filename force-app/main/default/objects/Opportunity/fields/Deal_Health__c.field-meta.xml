@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deal_Health__c</fullName>
+    <description>Visual deal health indicator returning Healthy or At Risk based on open age.</description>
+    <externalId>false</externalId>
+    <formula>IF(IsClosed, &quot;&quot;, IF(TODAY() - DATEVALUE(CreatedDate) &gt; 90, &quot;At Risk&quot;, &quot;Healthy&quot;))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Deal Health</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Planned_Hours__c</fullName>
+    <description>Declarative roll-up sum of planned hours across all work segments for this case.</description>
+    <label>Total Planned Hours</label>
+    <summarizedField>Case_to_Capacity_Mapping__c.Planned_Hours__c</summarizedField>
+    <summaryForeignKey>Case_to_Capacity_Mapping__c.Case__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

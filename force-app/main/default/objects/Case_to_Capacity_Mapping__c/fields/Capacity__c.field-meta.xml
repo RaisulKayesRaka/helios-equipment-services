@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Capacity__c</fullName>
+    <description>Secondary master-detail relationship to Capacity, with reparenting allowed.</description>
+    <label>Capacity</label>
+    <referenceTo>Capacity__c</referenceTo>
+    <relationshipLabel>Case to Capacity Mappings</relationshipLabel>
+    <relationshipName>Case_to_Capacity_Mappings</relationshipName>
+    <relationshipOrder>1</relationshipOrder>
+    <reparentableMasterDetail>true</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

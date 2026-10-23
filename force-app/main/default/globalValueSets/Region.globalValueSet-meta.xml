@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Benelux</fullName>
+        <default>false</default>
+        <label>Benelux</label>
+    </customValue>
+    <customValue>
+        <fullName>Nordics</fullName>
+        <default>false</default>
+        <label>Nordics</label>
+    </customValue>
+    <customValue>
+        <fullName>DACH</fullName>
+        <default>false</default>
+        <label>DACH</label>
+    </customValue>
+    <customValue>
+        <fullName>UK &amp; Ireland</fullName>
+        <default>false</default>
+        <label>UK &amp; Ireland</label>
+    </customValue>
+    <customValue>
+        <fullName>Southern Europe</fullName>
+        <default>false</default>
+        <label>Southern Europe</label>
+    </customValue>
+    <description>Geographical region of the customer account and case used for regional queue routing and service coverage reporting.</description>
+    <masterLabel>Region</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

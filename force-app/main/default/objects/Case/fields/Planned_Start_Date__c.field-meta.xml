@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Planned_Start_Date__c</fullName>
+    <description>Declarative roll-up minimum work date across all planned work segments.</description>
+    <label>Planned Start</label>
+    <summarizedField>Case_to_Capacity_Mapping__c.Work_Date__c</summarizedField>
+    <summaryForeignKey>Case_to_Capacity_Mapping__c.Case__c</summaryForeignKey>
+    <summaryOperation>min</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

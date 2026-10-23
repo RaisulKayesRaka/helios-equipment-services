@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Planned_Finish_Date__c</fullName>
+    <description>Declarative roll-up maximum work date across all planned work segments.</description>
+    <label>Planned Finish</label>
+    <summarizedField>Case_to_Capacity_Mapping__c.Work_Date__c</summarizedField>
+    <summaryForeignKey>Case_to_Capacity_Mapping__c.Case__c</summaryForeignKey>
+    <summaryOperation>max</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

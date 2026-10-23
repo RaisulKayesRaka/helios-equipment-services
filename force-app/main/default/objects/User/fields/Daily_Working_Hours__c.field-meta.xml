@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Daily_Working_Hours__c</fullName>
+    <defaultValue>8</defaultValue>
+    <description>Normal daily working hours capacity for the engineer. Defaults to 8.</description>
+    <externalId>false</externalId>
+    <label>Daily Working Hours</label>
+    <precision>6</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
