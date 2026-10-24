@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Case_Region_Benelux</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Dispatchers see and work every case of this region.</description>
+        <label>Case Region Benelux</label>
+        <sharedTo>
+            <group>Dispatchers_Benelux</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Region__c</field>
+            <operation>equals</operation>
+            <value>Benelux</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Case_Region_DACH</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Dispatchers see and work every case of this region.</description>
+        <label>Case Region DACH</label>
+        <sharedTo>
+            <group>Dispatchers_DACH</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Region__c</field>
+            <operation>equals</operation>
+            <value>DACH</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Case_Region_Nordics</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Dispatchers see and work every case of this region.</description>
+        <label>Case Region Nordics</label>
+        <sharedTo>
+            <group>Dispatchers_Nordics</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Region__c</field>
+            <operation>equals</operation>
+            <value>Nordics</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Case_Region_Southern_Europe</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Dispatchers see and work every case of this region.</description>
+        <label>Case Region Southern Europe</label>
+        <sharedTo>
+            <group>Dispatchers_Southern_Europe</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Region__c</field>
+            <operation>equals</operation>
+            <value>Southern Europe</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Case_Region_UK_Ireland</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Dispatchers see and work every case of this region.</description>
+        <label>Case Region UK Ireland</label>
+        <sharedTo>
+            <group>Dispatchers_UK_and_Ireland</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Region__c</field>
+            <operation>equals</operation>
+            <value>UK &amp; Ireland</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

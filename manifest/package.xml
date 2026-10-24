@@ -32,5 +32,82 @@
         <members>*</members>
         <name>StaticResource</name>
     </types>
+    <types>
+        <members>Equipment_Type</members>
+        <members>Region</members>
+        <name>GlobalValueSet</name>
+    </types>
+    <types>
+        <members>Account-Account Layout</members>
+        <members>Lead-Lead Layout</members>
+        <members>Opportunity-Opportunity Layout</members>
+        <members>Case-Case Layout</members>
+        <members>Equipment__c-Equipment Layout</members>
+        <members>Coverage_Plan__c-Coverage Plan Layout</members>
+        <members>Equipment_Coverage__c-Equipment Coverage Layout</members>
+        <members>Skill__c-Skill Layout</members>
+        <members>Case_Skill__c-Case Skill Layout</members>
+        <members>Capacity__c-Capacity Layout</members>
+        <members>Case_to_Capacity_Mapping__c-Case to Capacity Mapping Layout</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>User</members>
+        <members>Account</members>
+        <members>Lead</members>
+        <members>Opportunity</members>
+        <members>Case</members>
+        <members>Equipment__c</members>
+        <members>Coverage_Plan__c</members>
+        <members>Equipment_Coverage__c</members>
+        <members>Skill__c</members>
+        <members>Case_Skill__c</members>
+        <members>Capacity__c</members>
+        <members>Case_to_Capacity_Mapping__c</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Equipment__c</members>
+        <members>Coverage_Plan__c</members>
+        <members>Skill__c</members>
+        <members>Capacity__c</members>
+        <name>CustomTab</name>
+    </types>
+        <types>
+        <members>HES Base User</members>
+        <name>Profile</name>
+    </types>
+    <types>
+        <members>HES_Sales_Representative</members>
+        <members>HES_Sales_Manager</members>
+        <members>HES_Finance_Approver</members>
+        <members>HES_Service_Dispatcher</members>
+        <members>HES_Field_Engineer</members>
+        <members>HES_Service_Manager</members>
+        <members>HES_Data_Load_Bypass</members>
+        <name>PermissionSet</name>
+    </types>
+    <types>
+        <members>Bypass_Validation_Rules</members>
+        <members>Reassign_Cases</members>
+        <name>CustomPermission</name>
+    </types>
+    <types>
+        <members>Sales_Manager</members>
+        <members>Sales_Representative</members>
+        <name>Role</name>
+    </types>
+    <types>
+        <members>Dispatchers_Benelux</members>
+        <members>Dispatchers_Nordics</members>
+        <members>Dispatchers_DACH</members>
+        <members>Dispatchers_UK_and_Ireland</members>
+        <members>Dispatchers_Southern_Europe</members>
+        <name>Group</name>
+    </types>
+    <types>
+        <members>Case</members>
+        <name>SharingRules</name>
+    </types>
     <version>68.0</version>
 </Package>

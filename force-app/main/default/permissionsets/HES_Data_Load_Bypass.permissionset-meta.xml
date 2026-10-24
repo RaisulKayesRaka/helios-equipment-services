@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Bypass_Validation_Rules</name>
+    </customPermissions>
+    <description>Holds the Bypass Validation Rules custom permission for the loading user. Never assign to a persona.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>HES Data Load Bypass</label>
+</PermissionSet>
