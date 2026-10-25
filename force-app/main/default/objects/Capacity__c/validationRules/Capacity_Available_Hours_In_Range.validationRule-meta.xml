@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Capacity_Available_Hours_In_Range</fullName>
+    <active>true</active>
+    <description>Available Hours for one engineer on one date must be between 0 and 24. Bypassed by the data-load permission.</description>
+    <errorConditionFormula>AND(
+  NOT($Permission.Bypass_Validation_Rules),
+  NOT(ISBLANK(Available_Hours__c)),
+  OR(Available_Hours__c &lt; 0, Available_Hours__c &gt; 24)
+)</errorConditionFormula>
+    <errorDisplayField>Available_Hours__c</errorDisplayField>
+    <errorMessage>Available Hours must be between 0 and 24.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity_Product_Whole_Quantity</fullName>
+    <active>true</active>
+    <description>Quantity must be a whole number of at least 1, because one Equipment record is created per unit when the deal is won. Bypassed by the data-load permission.</description>
+    <errorConditionFormula>AND(
+  NOT($Permission.Bypass_Validation_Rules),
+  OR(Quantity &lt; 1, MOD(Quantity, 1) &lt;&gt; 0)
+)</errorConditionFormula>
+    <errorDisplayField>Quantity</errorDisplayField>
+    <errorMessage>Quantity must be a whole number of at least 1. One equipment record is created for each unit.</errorMessage>
+</ValidationRule>

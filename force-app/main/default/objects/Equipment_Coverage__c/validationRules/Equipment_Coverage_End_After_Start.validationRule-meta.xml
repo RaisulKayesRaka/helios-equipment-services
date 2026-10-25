@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Equipment_Coverage_End_After_Start</fullName>
+    <active>true</active>
+    <description>Coverage End Date must not be before Coverage Start Date when both are entered. Bypassed by the data-load permission.</description>
+    <errorConditionFormula>AND(
+  NOT($Permission.Bypass_Validation_Rules),
+  NOT(ISBLANK(Coverage_Start_Date__c)),
+  NOT(ISBLANK(Coverage_End_Date__c)),
+  Coverage_End_Date__c &lt; Coverage_Start_Date__c
+)</errorConditionFormula>
+    <errorDisplayField>Coverage_End_Date__c</errorDisplayField>
+    <errorMessage>Coverage End Date cannot be before Coverage Start Date.</errorMessage>
+</ValidationRule>

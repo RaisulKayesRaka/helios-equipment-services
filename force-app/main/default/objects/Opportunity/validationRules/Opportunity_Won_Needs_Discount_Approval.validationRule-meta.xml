@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity_Won_Needs_Discount_Approval</fullName>
+    <active>true</active>
+    <description>A discount above 15% needs an approved Discount Approval Status before the opportunity can be Closed Won. Keep 15% in step with the approval process criteria. Bypassed by the data-load permission.</description>
+    <errorConditionFormula>AND(
+  NOT($Permission.Bypass_Validation_Rules),
+  ISPICKVAL(StageName, &quot;Closed Won&quot;),
+  Discount_Percent__c &gt; 0.15,
+  NOT(ISPICKVAL(Discount_Approval_Status__c, &quot;Approved&quot;))
+)</errorConditionFormula>
+    <errorMessage>A discount above 15% must be approved before the opportunity can be Closed Won.</errorMessage>
+</ValidationRule>

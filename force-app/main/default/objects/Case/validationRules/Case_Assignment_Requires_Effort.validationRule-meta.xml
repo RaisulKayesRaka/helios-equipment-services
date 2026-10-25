@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Assignment_Requires_Effort</fullName>
+    <active>true</active>
+    <description>Blocks assigning a Technical case to a user unless Estimated Effort (h) is present and greater than zero. It deliberately ignores new records, so Email-to-Case and Web-to-Case intake is never blocked. Bypassed by the data-load permission.</description>
+    <errorConditionFormula>AND(
+  NOT($Permission.Bypass_Validation_Rules),
+  RecordType.DeveloperName = &quot;Technical&quot;,
+  NOT(ISBLANK(Owner:User.Id)),
+  OR(ISCHANGED(OwnerId), ISCHANGED(Estimated_Effort_Hours__c)),
+  OR(ISBLANK(Estimated_Effort_Hours__c), Estimated_Effort_Hours__c &lt;= 0)
+)</errorConditionFormula>
+    <errorDisplayField>Estimated_Effort_Hours__c</errorDisplayField>
+    <errorMessage>Add an estimated effort greater than 0 before assigning a technical case to an engineer.</errorMessage>
+</ValidationRule>

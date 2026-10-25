@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_to_Capacity_Mapping_Positive_Hours</fullName>
+    <active>true</active>
+    <description>A work segment is only created for time greater than zero. Bypassed by the data-load permission.</description>
+    <errorConditionFormula>AND(
+  NOT($Permission.Bypass_Validation_Rules),
+  Planned_Hours__c &lt;= 0
+)</errorConditionFormula>
+    <errorDisplayField>Planned_Hours__c</errorDisplayField>
+    <errorMessage>Planned Hours must be greater than 0.</errorMessage>
+</ValidationRule>

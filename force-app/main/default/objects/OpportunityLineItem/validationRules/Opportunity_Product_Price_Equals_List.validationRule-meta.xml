@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity_Product_Price_Equals_List</fullName>
+    <active>true</active>
+    <description>Sales Price must equal the list price, so the deal-level Discount % is the only discount lever and the approval cannot be bypassed through line prices. Bypassed by the data-load permission.</description>
+    <errorConditionFormula>AND(
+  NOT($Permission.Bypass_Validation_Rules),
+  UnitPrice &lt;&gt; ListPrice
+)</errorConditionFormula>
+    <errorDisplayField>UnitPrice</errorDisplayField>
+    <errorMessage>Sales Price must equal the list price. Use the Discount % on the opportunity instead.</errorMessage>
+</ValidationRule>

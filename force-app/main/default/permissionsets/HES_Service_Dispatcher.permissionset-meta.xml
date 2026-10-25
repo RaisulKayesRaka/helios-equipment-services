@@ -15,7 +15,7 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>false</editable>
+        <editable>true</editable>
         <field>Case.Estimated_Effort_Hours__c</field>
         <readable>true</readable>
     </fieldPermissions>

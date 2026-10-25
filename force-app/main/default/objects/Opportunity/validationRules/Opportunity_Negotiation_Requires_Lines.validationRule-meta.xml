@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity_Negotiation_Requires_Lines</fullName>
+    <active>true</active>
+    <description>Stops a deal from advancing to Negotiation or Closed Won without equipment lines. The only validation rule that does not honour the data-load bypass permission.</description>
+    <errorConditionFormula>AND(
+  OR(ISNEW(), ISCHANGED(StageName)),
+  OR(ISPICKVAL(StageName, &quot;Negotiation/Review&quot;), ISPICKVAL(StageName, &quot;Closed Won&quot;)),
+  NOT(HasOpportunityLineItem)
+)</errorConditionFormula>
+    <errorDisplayField>StageName</errorDisplayField>
+    <errorMessage>Add at least one equipment line before moving this opportunity to Negotiation or Closed Won.</errorMessage>
+</ValidationRule>

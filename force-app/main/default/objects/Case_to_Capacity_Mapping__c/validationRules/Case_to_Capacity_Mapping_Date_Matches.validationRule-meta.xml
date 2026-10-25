@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_to_Capacity_Mapping_Date_Matches</fullName>
+    <active>true</active>
+    <description>Work Date is a copy of the Capacity date that feeds the Planned Start and Planned Finish roll-ups on Case. It must always match the Capacity record. Bypassed by the data-load permission.</description>
+    <errorConditionFormula>AND(
+  NOT($Permission.Bypass_Validation_Rules),
+  Work_Date__c &lt;&gt; Capacity__r.Capacity_Date__c
+)</errorConditionFormula>
+    <errorDisplayField>Work_Date__c</errorDisplayField>
+    <errorMessage>Work Date must match the date of the selected Capacity record.</errorMessage>
+</ValidationRule>

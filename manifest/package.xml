@@ -38,9 +38,15 @@
         <name>GlobalValueSet</name>
     </types>
     <types>
-        <members>Account-Account Layout</members>
+        <members>User-User Layout</members>
         <members>Lead-Lead Layout</members>
+        <members>Account-Account Layout</members>
+        <members>Contact-Contact Layout</members>
         <members>Opportunity-Opportunity Layout</members>
+        <members>OpportunityLineItem-Opportunity Product Layout</members>
+        <members>Product2-Product Layout</members>
+        <members>Pricebook2-Price Book Layout</members>
+        <members>PricebookEntry-Price Book Entry Layout</members>
         <members>Case-Case Layout</members>
         <members>Equipment__c-Equipment Layout</members>
         <members>Coverage_Plan__c-Coverage Plan Layout</members>
@@ -53,9 +59,14 @@
     </types>
     <types>
         <members>User</members>
-        <members>Account</members>
         <members>Lead</members>
+        <members>Account</members>
+        <members>Contact</members>
         <members>Opportunity</members>
+        <members>OpportunityLineItem</members>
+        <members>Product2</members>
+        <members>Pricebook2</members>
+        <members>PricebookEntry</members>
         <members>Case</members>
         <members>Equipment__c</members>
         <members>Coverage_Plan__c</members>

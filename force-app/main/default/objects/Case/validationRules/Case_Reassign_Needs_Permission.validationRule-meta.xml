@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Reassign_Needs_Permission</fullName>
+    <active>true</active>
+    <description>Only users holding the Reassign Cases custom permission (dispatchers) may change the owner of a case. A Field Engineer owns the assigned case but must not reassign it. Does not fire on new records, so assignment rules at intake are unaffected. Bypassed by</description>
+    <errorConditionFormula>AND(
+  NOT($Permission.Bypass_Validation_Rules),
+  ISCHANGED(OwnerId),
+  NOT($Permission.Reassign_Cases)
+)</errorConditionFormula>
+    <errorMessage>Only a dispatcher can reassign a case.</errorMessage>
+</ValidationRule>

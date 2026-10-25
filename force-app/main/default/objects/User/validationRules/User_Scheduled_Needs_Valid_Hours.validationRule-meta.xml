@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>User_Scheduled_Needs_Valid_Hours</fullName>
+    <active>true</active>
+    <description>An engineer included in scheduling needs Daily Working Hours greater than 0 and at most 24. Bypassed by the data-load permission.</description>
+    <errorConditionFormula>AND(
+  NOT($Permission.Bypass_Validation_Rules),
+  Is_Scheduled__c,
+  OR(ISBLANK(Daily_Working_Hours__c), Daily_Working_Hours__c &lt;= 0, Daily_Working_Hours__c &gt; 24)
+)</errorConditionFormula>
+    <errorDisplayField>Daily_Working_Hours__c</errorDisplayField>
+    <errorMessage>A scheduled engineer needs daily working hours greater than 0 and at most 24.</errorMessage>
+</ValidationRule>
