@@ -120,5 +120,27 @@
         <members>Case</members>
         <name>SharingRules</name>
     </types>
+    <types>
+        <members>LeadStatus</members>
+        <members>LeadSource</members>
+        <members>OpportunityStage</members>
+        <name>StandardValueSet</name>
+    </types>
+    <types>
+        <members>Lead</members>
+        <name>AutoResponseRules</name>
+    </types>
+    <types>
+        <members>LeadConvertSettings</members>
+        <name>LeadConvertSettings</name>
+    </types>
+    <types>
+        <members>LeadConfig</members>
+        <name>Settings</name>
+    </types>
+    <types>
+        <members>unfiled$public/Lead_Acknowledgement_Email</members>
+        <name>EmailTemplate</name>
+    </types>
     <version>68.0</version>
 </Package>

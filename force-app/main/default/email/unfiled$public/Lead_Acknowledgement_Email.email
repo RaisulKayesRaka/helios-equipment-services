@@ -1,0 +1,7 @@
+Hello {!Lead.FirstName},
+
+Thank you for contacting Helios Equipment Services. We have received your enquiry for {!Lead.Company}.
+
+A member of our sales team will contact you shortly.
+
+Helios Equipment Services

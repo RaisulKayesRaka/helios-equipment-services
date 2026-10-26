@@ -7,6 +7,21 @@
     <description>Does everything a Sales Representative does across the team (via the role hierarchy), approves discounts, and sees and edits estimated cost and sees margin.</description>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Lead.Email</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Lead.LeadSource</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Lead.Phone</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Opportunity.Estimated_Cost__c</field>
         <readable>true</readable>
     </fieldPermissions>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Qualified_Needs_Enquiry_Details</fullName>
+    <active>true</active>
+    <description>A lead can only be converted (status Qualified) when Equipment Type, Site Postcode and Indicative Budget are filled, so the enquiry details reach the opportunity. Needs Require Validation for Converted Leads. Bypassed by the data-load permission.</description>
+    <errorConditionFormula>AND(
+  NOT($Permission.Bypass_Validation_Rules),
+  ISPICKVAL(Status, &quot;Qualified&quot;),
+  OR(
+    ISPICKVAL(Equipment_Type__c, &quot;&quot;),
+    ISBLANK(Site_Postcode__c),
+    ISBLANK(Indicative_Budget__c)
+  )
+)</errorConditionFormula>
+    <errorMessage>Capture Equipment Type, Site Postcode and Indicative Budget before converting, so the details reach the opportunity.</errorMessage>
+</ValidationRule>
