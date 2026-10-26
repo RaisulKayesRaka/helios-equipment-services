@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Opportunity</entityName>
+    <fieldName>StageName</fieldName>
+    <masterLabel>Opportunity Sales Path</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Amount</fieldNames>
+        <fieldNames>CloseDate</fieldNames>
+        <fieldNames>OrderNumber__c</fieldNames>
+        <info>&lt;p&gt;Deal closed! Winning this deal triggers automated creation of installed Equipment records and a draft Coverage Plan for HES service operations.&lt;/p&gt;</info>
+        <picklistValueName>Closed Won</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Amount</fieldNames>
+        <fieldNames>CloseDate</fieldNames>
+        <fieldNames>ExpectedRevenue</fieldNames>
+        <fieldNames>Description</fieldNames>
+        <info>&lt;p&gt;Conduct site engineering assessment. Determine exact cooling load (kW), installation constraints, electrical capacity, and equipment specifications required for the proposal.&lt;/p&gt;</info>
+        <picklistValueName>Needs Analysis</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Amount</fieldNames>
+        <fieldNames>Discount_Percent__c</fieldNames>
+        <fieldNames>Discount_Approval_Status__c</fieldNames>
+        <fieldNames>CloseDate</fieldNames>
+        <info>&lt;p&gt;Finalize commercial terms and contract schedule.&lt;/p&gt;&lt;p&gt;IMPORTANT: At least one equipment line item must be added before moving to or saving this stage (enforced by validation). If discount exceeds 15%, submit for management approval.&lt;/p&gt;</info>
+        <picklistValueName>Negotiation/Review</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Amount</fieldNames>
+        <fieldNames>CloseDate</fieldNames>
+        <fieldNames>Discount_Percent__c</fieldNames>
+        <fieldNames>DeliveryInstallationStatus__c</fieldNames>
+        <info>&lt;p&gt;Generate formal proposal with equipment line items from standard catalog price list. Note: discounts above 15% will require Sales Manager approval prior to closing the deal.&lt;/p&gt;</info>
+        <picklistValueName>Proposal/Price Quote</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>AccountId</fieldNames>
+        <fieldNames>Equipment_Type__c</fieldNames>
+        <fieldNames>Site_Postcode__c</fieldNames>
+        <fieldNames>Indicative_Budget__c</fieldNames>
+        <fieldNames>LeadSource</fieldNames>
+        <info>&lt;p&gt;Verify initial customer requirements, site location, and indicative budget from the lead enquiry. Confirm that the customer&amp;#39;s cooling/refrigeration need aligns with HES equipment capabilities.&lt;/p&gt;</info>
+        <picklistValueName>Qualification</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

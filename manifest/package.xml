@@ -142,5 +142,9 @@
         <members>unfiled$public/Lead_Acknowledgement_Email</members>
         <name>EmailTemplate</name>
     </types>
+        <types>
+        <members>Opportunity_Sales_Path</members>
+        <name>PathAssistant</name>
+    </types>
     <version>68.0</version>
 </Package>

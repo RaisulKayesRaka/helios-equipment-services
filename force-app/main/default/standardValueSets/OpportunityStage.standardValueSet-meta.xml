@@ -2,15 +2,6 @@
 <StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <sorted>false</sorted>
     <standardValue>
-        <fullName>Prospecting</fullName>
-        <default>false</default>
-        <label>Prospecting</label>
-        <closed>false</closed>
-        <forecastCategory>Pipeline</forecastCategory>
-        <probability>10</probability>
-        <won>false</won>
-    </standardValue>
-    <standardValue>
         <fullName>Qualification</fullName>
         <default>false</default>
         <label>Qualification</label>
@@ -25,34 +16,7 @@
         <label>Needs Analysis</label>
         <closed>false</closed>
         <forecastCategory>Pipeline</forecastCategory>
-        <probability>20</probability>
-        <won>false</won>
-    </standardValue>
-    <standardValue>
-        <fullName>Value Proposition</fullName>
-        <default>false</default>
-        <label>Value Proposition</label>
-        <closed>false</closed>
-        <forecastCategory>Pipeline</forecastCategory>
-        <probability>50</probability>
-        <won>false</won>
-    </standardValue>
-    <standardValue>
-        <fullName>Id. Decision Makers</fullName>
-        <default>false</default>
-        <label>Id. Decision Makers</label>
-        <closed>false</closed>
-        <forecastCategory>Pipeline</forecastCategory>
-        <probability>60</probability>
-        <won>false</won>
-    </standardValue>
-    <standardValue>
-        <fullName>Perception Analysis</fullName>
-        <default>false</default>
-        <label>Perception Analysis</label>
-        <closed>false</closed>
-        <forecastCategory>Pipeline</forecastCategory>
-        <probability>70</probability>
+        <probability>25</probability>
         <won>false</won>
     </standardValue>
     <standardValue>
@@ -61,7 +25,7 @@
         <label>Proposal/Price Quote</label>
         <closed>false</closed>
         <forecastCategory>Pipeline</forecastCategory>
-        <probability>75</probability>
+        <probability>50</probability>
         <won>false</won>
     </standardValue>
     <standardValue>
@@ -70,7 +34,7 @@
         <label>Negotiation/Review</label>
         <closed>false</closed>
         <forecastCategory>Pipeline</forecastCategory>
-        <probability>90</probability>
+        <probability>75</probability>
         <won>false</won>
     </standardValue>
     <standardValue>
