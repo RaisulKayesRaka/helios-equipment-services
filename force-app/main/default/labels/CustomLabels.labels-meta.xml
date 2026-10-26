@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Post_Win_Error_Message</fullName>
+        <categories>Error, Sales</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Post-Win Automation Error Message</shortDescription>
+        <value>An error occurred while automatically provisioning equipment records and coverage for this won deal. Please notify your Salesforce administrator.</value>
+    </labels>
+</CustomLabels>

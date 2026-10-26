@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Add the configured equipment record to the collection and increment the unit counter.</description>
+        <name>Add_Equipment_and_Increment_Counter</name>
+        <label>Add Equipment and Increment Counter</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varEquipmentCollection</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varEquipmentSingle</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varQuantityCounter</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Quantity_Counter</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Add the junction record to the collection for bulk creation.</description>
+        <name>Add_to_Junction_Collection</name>
+        <label>Add to Junction Collection</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varCoverageJunctionCollection</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varCoverageJunctionSingle</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Created_Equipment</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign values to single Equipment record for each physical unit.</description>
+        <name>Assign_Equipment_Fields</name>
+        <label>Assign Equipment Fields</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varEquipmentSingle.Account__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varEquipmentSingle.Product__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Lines.Product2Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varEquipmentSingle.Source_Opportunity__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varEquipmentSingle.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Installed</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varEquipmentSingle.Site_Postcode__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Site_Postcode__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varEquipmentSingle.Current_Coverage_Plan__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varCoveragePlanId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Add_Equipment_and_Increment_Counter</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign fields for the Equipment Coverage junction linking the created equipment to the draft plan.</description>
+        <name>Assign_Junction_Fields</name>
+        <label>Assign Junction Fields</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varCoverageJunctionSingle.Coverage_Plan__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varCoveragePlanId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varCoverageJunctionSingle.Equipment__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Created_Equipment.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varCoverageJunctionSingle.Coverage_Start_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.CloseDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varCoverageJunctionSingle.Coverage_End_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forPlanEndDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varCoverageJunctionSingle.Unique_Key__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forJunctionUniqueKey</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Add_to_Junction_Collection</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Reset the unit counter to 0 for each line item.</description>
+        <name>Reset_Quantity_Counter</name>
+        <label>Reset Quantity Counter</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varQuantityCounter</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Quantity_Counter</targetReference>
+        </connector>
+    </assignments>
+    <customErrors>
+        <description>Display user-friendly message when post-win automation encounters an error without showing raw exceptions.</description>
+        <name>Handle_Post_Win_Fault</name>
+        <label>Handle Post-Win Fault</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>{!$Label.Post_Win_Error_Message}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <description>Determine if more units need to be created for the current Opportunity Product quantity.</description>
+        <name>Check_Quantity_Counter</name>
+        <label>Check Quantity Counter</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Loop_Lines</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Line Complete</defaultConnectorLabel>
+        <rules>
+            <name>More_Units_Needed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varQuantityCounter</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <elementReference>Loop_Lines.Quantity</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Equipment_Fields</targetReference>
+            </connector>
+            <label>More Units Needed</label>
+        </rules>
+    </decisions>
+    <description>Triggered when Opportunity is Closed Won. Creates Equipment records per unit sold, a draft Coverage Plan, and Equipment Coverage junctions with error handling and fault paths (SAL-06, SAL-07, D2).</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Unique key combining Equipment Id and Coverage Plan Id.</description>
+        <name>forJunctionUniqueKey</name>
+        <dataType>String</dataType>
+        <expression>{!Loop_Created_Equipment.Id} &amp; &quot;_&quot; &amp; {!varCoveragePlanId}</expression>
+    </formulas>
+    <formulas>
+        <description>Coverage plan end date set to 365 days after start date.</description>
+        <name>forPlanEndDate</name>
+        <dataType>Date</dataType>
+        <expression>{!$Record.CloseDate} + 365</expression>
+    </formulas>
+    <formulas>
+        <description>Standard plan name prefix with Opportunity name.</description>
+        <name>forPlanName</name>
+        <dataType>String</dataType>
+        <expression>&quot;Coverage - &quot; &amp; {!$Record.Name}</expression>
+    </formulas>
+    <interviewLabel>Opportunity After-Save Post-Win {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Opportunity After-Save Post-Win</label>
+    <loops>
+        <description>Loop through the created equipment records to create coverage junctions.</description>
+        <name>Loop_Created_Equipment</name>
+        <label>Loop Created Equipment</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>varEquipmentCollection</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_Junction_Fields</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Create_Equipment_Coverage_Records</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <description>Loop through each line item on the opportunity.</description>
+        <name>Loop_Lines</name>
+        <label>Loop Lines</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Get_Opportunity_Lines</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Reset_Quantity_Counter</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Create_Equipment_Records</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <description>Create the draft 12-month coverage plan for the customer account.</description>
+        <name>Create_Draft_Coverage_Plan</name>
+        <label>Create Draft Coverage Plan</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignRecordIdToReference>varCoveragePlanId</assignRecordIdToReference>
+        <connector>
+            <targetReference>Get_Opportunity_Lines</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Handle_Post_Win_Fault</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Account__c</field>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>End_Date__c</field>
+            <value>
+                <elementReference>forPlanEndDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>forPlanName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Service_Level__c</field>
+            <value>
+                <stringValue>Standard</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Source_Opportunity__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Start_Date__c</field>
+            <value>
+                <elementReference>$Record.CloseDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Draft</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Coverage_Plan__c</object>
+    </recordCreates>
+    <recordCreates>
+        <description>Bulk insert all Equipment Coverage junction records.</description>
+        <name>Create_Equipment_Coverage_Records</name>
+        <label>Create Equipment Coverage Records</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <faultConnector>
+            <targetReference>Handle_Post_Win_Fault</targetReference>
+        </faultConnector>
+        <inputReference>varCoverageJunctionCollection</inputReference>
+    </recordCreates>
+    <recordCreates>
+        <description>Bulk insert all created Equipment records for all line units.</description>
+        <name>Create_Equipment_Records</name>
+        <label>Create Equipment Records</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Loop_Created_Equipment</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Handle_Post_Win_Fault</targetReference>
+        </faultConnector>
+        <inputReference>varEquipmentCollection</inputReference>
+    </recordCreates>
+    <recordLookups>
+        <description>Get all equipment line items associated with this opportunity.</description>
+        <name>Get_Opportunity_Lines</name>
+        <label>Get Opportunity Lines</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_Lines</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Handle_Post_Win_Fault</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>OpportunityId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>OpportunityLineItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Create_Draft_Coverage_Plan</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>StageName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Closed Won</stringValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Collection of Equipment Coverage records for bulk insert.</description>
+        <name>varCoverageJunctionCollection</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Equipment_Coverage__c</objectType>
+    </variables>
+    <variables>
+        <description>Single Equipment Coverage record buffer.</description>
+        <name>varCoverageJunctionSingle</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Equipment_Coverage__c</objectType>
+    </variables>
+    <variables>
+        <description>Holds the ID of the created draft coverage plan.</description>
+        <name>varCoveragePlanId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Collection of Equipment records for bulk insert.</description>
+        <name>varEquipmentCollection</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Equipment__c</objectType>
+    </variables>
+    <variables>
+        <description>Single Equipment record buffer.</description>
+        <name>varEquipmentSingle</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Equipment__c</objectType>
+    </variables>
+    <variables>
+        <description>Counter to iterate through line item quantity.</description>
+        <name>varQuantityCounter</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+</Flow>

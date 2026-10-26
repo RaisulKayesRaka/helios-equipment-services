@@ -150,5 +150,14 @@
         <members>Opportunity.Opportunity_Discount_Approval</members>
         <name>ApprovalProcess</name>
     </types>
+    <types>
+        <members>Opportunity_After_Save_Post_Win</members>
+        <members>Equipment_Coverage_Populate_Key</members>
+        <name>Flow</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>CustomLabels</name>
+    </types>
     <version>68.0</version>
 </Package>
