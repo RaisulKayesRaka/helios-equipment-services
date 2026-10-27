@@ -21,12 +21,47 @@
                 <stringValue>Junk</stringValue>
             </value>
         </assignmentItems>
+        <connector>
+            <targetReference>END_ELEMENT_3</targetReference>
+        </connector>
     </assignments>
+    <assignments>
+        <name>Copy_Email_Region</name>
+        <label>Copy Email Region</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Region__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Matched_Account.Region__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>END_ELEMENT_4</targetReference>
+        </connector>
+    </assignments>
+    <customErrors>
+        <name>Show_Region_Lookup_Error</name>
+        <label>Show Region Lookup Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>END_ELEMENT_5</targetReference>
+        </connector>
+        <customErrorMessages>
+            <errorMessage>{!$Label.Case_Region_Lookup_Error}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
     <decisions>
         <name>Check_Junk_Keywords</name>
         <label>Check Junk Keywords</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Need_Email_Region</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Not Junk</defaultConnectorLabel>
         <rules>
             <name>Junk</name>
@@ -121,7 +156,111 @@
             <label>Junk</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>Matched_Account_Has_Region</name>
+        <label>Matched Account Has Region</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>END_ELEMENT_4</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Region</defaultConnectorLabel>
+        <rules>
+            <name>Has_Region</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Matched_Account.Region__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_Email_Region</targetReference>
+            </connector>
+            <label>Has Region</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Matched_Contact_Has_Account</name>
+        <label>Matched Contact Has Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>END_ELEMENT_4</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Account</defaultConnectorLabel>
+        <rules>
+            <name>Has_Account</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Matched_Contact.AccountId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Matched_Account</targetReference>
+            </connector>
+            <label>Has Account</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Need_Email_Region</name>
+        <label>Need Email Region</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>END_ELEMENT_4</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Lookup Needed</defaultConnectorLabel>
+        <rules>
+            <name>Lookup_Needed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Origin</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Email</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Region__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ContactId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Matched_Contact</targetReference>
+            </connector>
+            <label>Lookup Needed</label>
+        </rules>
+    </decisions>
     <description>On creation, close Email and Web cases containing any agreed junk phrase in Subject or Description before acknowledgement. Uses case-insensitive Decision comparisons.</description>
+    <ends>
+        <name>END_ELEMENT_3</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_4</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_5</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
     <environments>Default</environments>
     <interviewLabel>Case Before Save Intake</interviewLabel>
     <label>Case Before Save Intake</label>
@@ -138,6 +277,55 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Matched_Account</name>
+        <label>Get Matched Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Matched_Account_Has_Region</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Show_Region_Lookup_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Matched_Contact.AccountId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Matched_Contact</name>
+        <label>Get Matched Contact</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Matched_Contact_Has_Account</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Show_Region_Lookup_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ContactId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <start>
         <locationX>0</locationX>
         <locationY>0</locationY>

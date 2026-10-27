@@ -121,6 +121,20 @@
         <name>SharingRules</name>
     </types>
     <types>
+        <members>Benelux_Technical</members>
+        <members>Nordics_Technical</members>
+        <members>DACH_Technical</members>
+        <members>UK_Ireland_Technical</members>
+        <members>Southern_Europe_Technical</members>
+        <members>Billing</members>
+        <members>Dispatcher_Review</members>
+        <name>Queue</name>
+    </types>
+    <types>
+        <members>Case</members>
+        <name>AssignmentRules</name>
+    </types>
+    <types>
         <members>LeadStatus</members>
         <members>LeadSource</members>
         <members>OpportunityStage</members>

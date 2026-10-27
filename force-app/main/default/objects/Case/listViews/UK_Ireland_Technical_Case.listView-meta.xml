@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UK_Ireland_Technical_Case</fullName>
+    <filterScope>Queue</filterScope>
+    <label>UK and Ireland Technical</label>
+    <queue>UK_Ireland_Technical</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

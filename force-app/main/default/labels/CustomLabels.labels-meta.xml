@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
+        <fullName>Case_Region_Lookup_Error</fullName>
+        <categories>Error, Service</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Region Lookup Error</shortDescription>
+        <value>We could not determine the case region. Please contact your Salesforce administrator and ask them to check the intake flow.</value>
+    </labels>
+    <labels>
         <fullName>Post_Win_Error_Message</fullName>
         <categories>Error, Sales</categories>
         <language>en_US</language>
