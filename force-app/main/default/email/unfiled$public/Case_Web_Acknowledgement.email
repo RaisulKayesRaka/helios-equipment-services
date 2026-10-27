@@ -1,0 +1,9 @@
+Hello,
+
+Thank you for submitting the Helios Equipment Services website support form. Your service request has been recorded as Case {!Case.CaseNumber}.
+
+Subject: {!Case.Subject}
+
+Our service team will review the details you submitted. Reply to this confirmation if you need to add information, and keep the subject unchanged.
+
+Helios Equipment Services

@@ -1,0 +1,9 @@
+Hello,
+
+Thank you for emailing Helios Equipment Services. We have received your message and created Case {!Case.CaseNumber}.
+
+Subject: {!Case.Subject}
+
+Our service team will review your request. Reply to this email to add information to the same case, and keep the subject unchanged.
+
+Helios Equipment Services

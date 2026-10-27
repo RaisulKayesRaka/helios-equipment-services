@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Confirms genuine Web-to-Case submissions with the Case number.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Case Web Acknowledgement</name>
+    <style>none</style>
+    <subject>Your website service request - Case {!Case.CaseNumber}</subject>
+    <type>text</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

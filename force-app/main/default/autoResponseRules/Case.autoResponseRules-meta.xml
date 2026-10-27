@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AutoResponseRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <autoResponseRule>
+        <fullName>Case_Intake_Acknowledgement</fullName>
+        <active>true</active>
+        <ruleEntry>
+            <formula>AND(ISPICKVAL(Origin, &quot;Email&quot;), NOT(IsClosed), NOT(ISPICKVAL(Closure_Reason__c, &quot;Junk&quot;)))</formula>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <replyToEmail>raisulkayesofficial+hes-support@gmail.com</replyToEmail>
+            <senderEmail>raisulkayesofficial@gmail.com</senderEmail>
+            <senderName>Helios Equipment Services</senderName>
+            <template>unfiled$public/Case_Email_Acknowledgement</template>
+        </ruleEntry>
+        <ruleEntry>
+            <formula>AND(ISPICKVAL(Origin, &quot;Web&quot;), NOT(IsClosed), NOT(ISPICKVAL(Closure_Reason__c, &quot;Junk&quot;)))</formula>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <replyToEmail>raisulkayesofficial+hes-support@gmail.com</replyToEmail>
+            <senderEmail>raisulkayesofficial@gmail.com</senderEmail>
+            <senderName>Helios Equipment Services</senderName>
+            <template>unfiled$public/Case_Web_Acknowledgement</template>
+        </ruleEntry>
+    </autoResponseRule>
+</AutoResponseRules>

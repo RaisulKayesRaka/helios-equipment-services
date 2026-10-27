@@ -128,6 +128,7 @@
     </types>
     <types>
         <members>Lead</members>
+        <members>Case</members>
         <name>AutoResponseRules</name>
     </types>
     <types>
@@ -141,6 +142,8 @@
     </types>
     <types>
         <members>unfiled$public/Lead_Acknowledgement_Email</members>
+        <members>unfiled$public/Case_Email_Acknowledgement</members>
+        <members>unfiled$public/Case_Web_Acknowledgement</members>
         <name>EmailTemplate</name>
     </types>
         <types>
@@ -154,6 +157,7 @@
     <types>
         <members>Opportunity_After_Save_Post_Win</members>
         <members>Equipment_Coverage_Populate_Key</members>
+        <members>Case_Before_Save_Intake</members>
         <name>Flow</name>
     </types>
     <types>
