@@ -135,6 +135,7 @@
         <name>LeadConvertSettings</name>
     </types>
     <types>
+        <members>Case</members>
         <members>LeadConfig</members>
         <name>Settings</name>
     </types>
