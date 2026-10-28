@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
+        <fullName>Case_Scheduling_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Scheduling Error</shortDescription>
+        <value>Work could not be scheduled. Ask your dispatcher to check the working calendar, engineer capacity and access, then try again.</value>
+    </labels>
+    <labels>
         <fullName>Case_Capacity_Lookup_Error</fullName>
         <language>en_US</language>
         <protected>false</protected>

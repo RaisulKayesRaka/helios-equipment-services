@@ -152,6 +152,7 @@
         <name>LeadConvertSettings</name>
     </types>
     <types>
+        <members>BusinessHours</members>
         <members>Case</members>
         <members>LeadConfig</members>
         <name>Settings</name>
