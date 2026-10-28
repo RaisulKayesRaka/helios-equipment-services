@@ -26,6 +26,22 @@ private class CaseSchedulingServiceTest {
         insert people;
         Id dispatcher = [SELECT Id FROM PermissionSet WHERE Name = 'HES_Service_Dispatcher'].Id;
         insert new PermissionSetAssignment(AssigneeId = people[20].Id, PermissionSetId = dispatcher);
+        PermissionSet limited = new PermissionSet(Name='CAP05_No_Delete_Test', Label='CAP05 No Delete Test');
+        insert limited;
+        List<ObjectPermissions> grants = new List<ObjectPermissions>();
+        for (String objectName : new List<String>{'Case','Capacity__c','Case_to_Capacity_Mapping__c'}) {
+            grants.add(new ObjectPermissions(ParentId=limited.Id, SobjectType=objectName,
+                PermissionsRead=true, PermissionsCreate=true, PermissionsEdit=true,
+                PermissionsDelete=false, PermissionsViewAllRecords=false, PermissionsModifyAllRecords=false));
+        }
+        insert grants;
+        insert new List<FieldPermissions>{
+            new FieldPermissions(ParentId=limited.Id, SobjectType='Case', Field='Case.Scheduling_Status__c',
+                PermissionsRead=true, PermissionsEdit=true),
+            new FieldPermissions(ParentId=limited.Id, SobjectType='Case', Field='Case.Needs_Replanning__c',
+                PermissionsRead=true, PermissionsEdit=true)
+        };
+        insert new PermissionSetAssignment(AssigneeId=people[21].Id,PermissionSetId=limited.Id);
     }
 
     private static User actor() {
@@ -67,8 +83,254 @@ private class CaseSchedulingServiceTest {
     }
 
     private static List<Case_to_Capacity_Mapping__c> segments(Id caseId) {
-        return [SELECT Work_Date__c, Planned_Hours__c, Capacity__c, Capacity__r.Capacity_Date__c
+        return [SELECT Work_Date__c, Planned_Hours__c, Capacity__c, Capacity__r.Capacity_Date__c,
+                       Capacity__r.Engineer__c
                 FROM Case_to_Capacity_Mapping__c WHERE Case__c = :caseId ORDER BY Work_Date__c];
+    }
+
+    private static Case_to_Capacity_Mapping__c book(Case item, Id engineer, Date day, Decimal hours) {
+        List<Capacity__c> found = [SELECT Id FROM Capacity__c
+            WHERE Engineer__c=:engineer AND Capacity_Date__c=:day];
+        Capacity__c capacity;
+        if (found.isEmpty()) {
+            capacity = new Capacity__c(Engineer__c=engineer,Capacity_Date__c=day,Available_Hours__c=8);
+            insert capacity;
+        } else { capacity = found[0]; }
+        Case_to_Capacity_Mapping__c block = new Case_to_Capacity_Mapping__c(Case__c=item.Id,
+            Capacity__c=capacity.Id,Work_Date__c=day,Planned_Hours__c=hours);
+        insert block;
+        return block;
+    }
+
+    private static void reassign(Case item, Id newOwner) {
+        item.OwnerId = newOwner;
+        System.runAs(actor()) { update item; }
+        Id dispatcher = actor().Id;
+        if ([SELECT count() FROM CaseShare WHERE CaseId=:item.Id AND UserOrGroupId=:dispatcher] == 0) {
+            shareCases(new List<Case>{item});
+        }
+    }
+
+    @IsTest static void reassignPreservesHistoryAndOtherCases() {
+        weekdays();
+        List<User> users=engineers();
+        Case item=makeCase(users[0].Id,11);
+        Case_to_Capacity_Mapping__c history=book(item,users[0].Id,MONDAY,8);
+        Case_to_Capacity_Mapping__c obsolete=book(item,users[0].Id,MONDAY.addDays(1),3);
+        Case other=makeCase(users[1].Id,8);
+        Case_to_Capacity_Mapping__c hidden=book(other,users[1].Id,MONDAY,8);
+        shareCases(new List<Case>{item});
+        reassign(item,users[1].Id);
+        System.runAs(actor()) { CaseSchedulingService.replanCases(new Set<Id>{item.Id}); }
+        List<Case_to_Capacity_Mapping__c> work=segments(item.Id);
+        System.assertEquals(2,work.size());
+        System.assertEquals(history.Id,work[0].Id);
+        System.assertEquals(8,work[0].Planned_Hours__c);
+        System.assertEquals(users[0].Id,work[0].Capacity__r.Engineer__c);
+        System.assertEquals(MONDAY.addDays(1),work[1].Work_Date__c);
+        System.assertEquals(3,work[1].Planned_Hours__c);
+        System.assertEquals(users[1].Id,work[1].Capacity__r.Engineer__c);
+        System.assertEquals(0,[SELECT count() FROM Case_to_Capacity_Mapping__c WHERE Id=:obsolete.Id]);
+        System.assertEquals(8,[SELECT Planned_Hours__c FROM Case_to_Capacity_Mapping__c WHERE Id=:hidden.Id].Planned_Hours__c);
+        System.assertEquals(0,[SELECT Planned_Hours__c FROM Capacity__c WHERE Id=:obsolete.Capacity__c].Planned_Hours__c);
+    }
+
+    @IsTest static void effortChangesAndRepeatedReplanning() {
+        weekdays();
+        Id engineer=engineers()[0].Id;
+        Case item=makeCase(engineer,11);
+        Case_to_Capacity_Mapping__c history=book(item,engineer,MONDAY,8);
+        book(item,engineer,MONDAY.addDays(1),3);
+        shareCases(new List<Case>{item});
+        item.Estimated_Effort_Hours__c=10;
+        System.runAs(actor()) {update item;CaseSchedulingService.replanCases(new Set<Id>{item.Id});}
+        System.assertEquals(2,segments(item.Id)[1].Planned_Hours__c);
+        item.Estimated_Effort_Hours__c=14;
+        System.runAs(actor()) {
+            update item;
+            CaseSchedulingService.replanCases(new Set<Id>{item.Id});
+            CaseSchedulingService.replanCases(new Set<Id>{item.Id});
+            CaseSchedulingService.replanCases(null);
+            CaseSchedulingService.replanCases(new Set<Id>());
+        }
+        List<Case_to_Capacity_Mapping__c> work=segments(item.Id);
+        System.assertEquals(2,work.size());
+        System.assertEquals(history.Id,work[0].Id);
+        System.assertEquals(6,work[1].Planned_Hours__c);
+        System.assertEquals(14,[SELECT Total_Planned_Hours__c FROM Case WHERE Id=:item.Id].Total_Planned_Hours__c);
+    }
+
+    @IsTest static void belowHistoryRejectsWholeBatch() {
+        weekdays();
+        List<User> users=engineers();
+        Case item=makeCase(users[0].Id,11);
+        Case_to_Capacity_Mapping__c history=book(item,users[0].Id,MONDAY,8);
+        Case_to_Capacity_Mapping__c future=book(item,users[0].Id,MONDAY.addDays(1),3);
+        Case other=makeCase(users[1].Id,4);
+        Case_to_Capacity_Mapping__c otherFuture=book(other,users[1].Id,MONDAY.addDays(1),4);
+        shareCases(new List<Case>{item,other});
+        item.Estimated_Effort_Hours__c=6;
+        System.runAs(actor()) {
+            update item;
+            try {CaseSchedulingService.replanCases(new Set<Id>{item.Id,other.Id});System.assert(false);}
+            catch(CaseSchedulingService.SchedulingException problem) {
+                System.assertEquals(System.Label.Case_Effort_Below_History,problem.getMessage());
+            }
+        }
+        Set<Id> expected=new Set<Id>{history.Id,future.Id,otherFuture.Id};
+        System.assertEquals(3,[SELECT count() FROM Case_to_Capacity_Mapping__c WHERE Id IN :expected]);
+        item.Estimated_Effort_Hours__c=8;
+        System.runAs(actor()) {update item;CaseSchedulingService.replanCases(new Set<Id>{item.Id});}
+        System.assertEquals(1,segments(item.Id).size());
+        System.assertEquals(history.Id,segments(item.Id)[0].Id);
+        System.assertEquals('Scheduled',[SELECT Scheduling_Status__c FROM Case WHERE Id=:item.Id].Scheduling_Status__c);
+    }
+
+    @IsTest static void cleanupRollsBackAfterAllocationFailure() {
+        weekdays();
+        List<User> users=engineers();
+        Case item=makeCase(users[0].Id,11);
+        Case_to_Capacity_Mapping__c history=book(item,users[0].Id,MONDAY,8);
+        Case_to_Capacity_Mapping__c future=book(item,users[0].Id,MONDAY.addDays(1),3);
+        insert new Capacity__c(Engineer__c=users[2].Id,Capacity_Date__c=MONDAY,Available_Hours__c=8,
+            Unique_Key__c=String.valueOf(users[1].Id)+'_'+String.valueOf(MONDAY));
+        shareCases(new List<Case>{item});
+        reassign(item,users[1].Id);
+        System.runAs(actor()) {
+            try {CaseSchedulingService.replanCases(new Set<Id>{item.Id});System.assert(false);}
+            catch(CaseSchedulingService.SchedulingException problem) {
+                System.assertEquals(System.Label.Case_Scheduling_Error,problem.getMessage());
+            }
+        }
+        List<Case_to_Capacity_Mapping__c> work=segments(item.Id);
+        System.assertEquals(2,work.size());System.assertEquals(history.Id,work[0].Id);
+        System.assertEquals(future.Id,work[1].Id);
+        System.assertEquals(3,[SELECT Planned_Hours__c FROM Capacity__c WHERE Id=:future.Capacity__c].Planned_Hours__c);
+    }
+
+    @IsTest static void deletionPermissionIsRequired() {
+        weekdays();
+        Case item=makeCase(engineers()[0].Id,3);
+        Case_to_Capacity_Mapping__c future=book(item,item.OwnerId,MONDAY.addDays(1),3);
+        User denied=[SELECT Id FROM User WHERE Alias='cap3deny' LIMIT 1];
+        insert new CaseShare(CaseId=item.Id,UserOrGroupId=denied.Id,CaseAccessLevel='Edit',RowCause='Manual');
+        System.runAs(denied) {
+            System.assert(Case_to_Capacity_Mapping__c.SObjectType.getDescribe().isCreateable());
+            System.assert(!Case_to_Capacity_Mapping__c.SObjectType.getDescribe().isDeletable());
+            try {CaseSchedulingService.replanCases(new Set<Id>{item.Id});System.assert(false);}
+            catch(CaseSchedulingService.SchedulingException problem) {
+                System.assertEquals(System.Label.Case_Scheduling_Error,problem.getMessage());
+            }
+        }
+        System.assertEquals(future.Id,segments(item.Id)[0].Id);
+    }
+
+    @IsTest static void closurePreservesHistoryAndReopenDoesNotPlan() {
+        Date today;
+        System.runAs(actor()) { today=Date.today(); }
+        Id engineer=engineers()[0].Id;
+        Case item=makeCase(engineer,11);
+        Case_to_Capacity_Mapping__c past=book(item,engineer,today.addDays(-1),2);
+        Case_to_Capacity_Mapping__c current=book(item,engineer,today,6);
+        Case_to_Capacity_Mapping__c future=book(item,engineer,today.addDays(1),3);
+        Case other=makeCase(engineer,4);
+        Case_to_Capacity_Mapping__c otherFuture=book(other,engineer,today.addDays(1),4);
+        shareCases(new List<Case>{item});
+        item.Status='Closed';item.Closure_Reason__c='Junk';
+        System.runAs(actor()){update item;}
+        System.assertEquals(0,[SELECT count() FROM Case_to_Capacity_Mapping__c WHERE Id=:future.Id]);
+        Set<Id> kept=new Set<Id>{past.Id,current.Id,otherFuture.Id};
+        System.assertEquals(3,[SELECT count() FROM Case_to_Capacity_Mapping__c WHERE Id IN :kept]);
+        item.Status='New';
+        System.runAs(actor()){update item;}
+        Case saved=[SELECT Needs_Replanning__c,Scheduling_Status__c FROM Case WHERE Id=:item.Id];
+        System.assertEquals(true,saved.Needs_Replanning__c);
+        System.assertEquals('Unscheduled',saved.Scheduling_Status__c);
+        System.assertEquals(2,segments(item.Id).size());
+    }
+
+    @IsTest static void optedOutReplanningPreservesOldHistory() {
+        List<User> users=engineers();
+        users[1].Is_Scheduled__c=false;update users[1];
+        System.runAs(new User(Id=UserInfo.getUserId())) {
+            weekdays();
+            Case item=makeCase(users[1].Id,11);
+            Case_to_Capacity_Mapping__c history=book(item,users[0].Id,MONDAY,8);
+            book(item,users[0].Id,MONDAY.addDays(1),3);
+            shareCases(new List<Case>{item});
+            System.runAs(actor()){CaseSchedulingService.replanCases(new Set<Id>{item.Id});}
+            System.assertEquals(1,segments(item.Id).size());
+            System.assertEquals(history.Id,segments(item.Id)[0].Id);
+            System.assertEquals('Unscheduled',[SELECT Scheduling_Status__c FROM Case WHERE Id=:item.Id].Scheduling_Status__c);
+        }
+    }
+
+    @IsTest static void replanQueueClosedAndBillingExclusions() {
+        weekdays();
+        Id engineer=engineers()[0].Id;
+        Id queueId=[SELECT Id FROM Group WHERE Type='Queue' AND DeveloperName='Benelux_Technical' LIMIT 1].Id;
+        Case queued=makeCase(queueId,5);
+        Case_to_Capacity_Mapping__c queueHistory=book(queued,engineer,MONDAY,2);
+        book(queued,engineer,MONDAY.addDays(1),3);
+        queued.Scheduling_Status__c='Scheduled';queued.Needs_Replanning__c=true;update queued;
+        Case closed=new Case(Subject='Closed replan exclusion',OwnerId=engineer,Status='Closed',Origin='Phone',
+            Closure_Reason__c='Junk',Estimated_Effort_Hours__c=1,
+            RecordTypeId=Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Technical').getRecordTypeId());
+        Case billing=new Case(Subject='Billing replan exclusion',OwnerId=engineer,Status='New',Origin='Phone',
+            Scheduling_Status__c='Scheduled',
+            RecordTypeId=Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Billing').getRecordTypeId());
+        insert new List<Case>{closed,billing};
+        Case_to_Capacity_Mapping__c closedHistory=book(closed,engineer,MONDAY,2);
+        book(closed,engineer,MONDAY.addDays(1),3);
+        shareCases(new List<Case>{queued,closed,billing});
+        System.runAs(actor()) {CaseSchedulingService.replanCases(new Set<Id>{queued.Id,closed.Id,billing.Id});}
+        System.assertEquals(1,segments(queued.Id).size());
+        System.assertEquals(queueHistory.Id,segments(queued.Id)[0].Id);
+        System.assertEquals(1,segments(closed.Id).size());
+        System.assertEquals(closedHistory.Id,segments(closed.Id)[0].Id);
+        System.assertEquals(0,segments(billing.Id).size());
+        Case saved=[SELECT Scheduling_Status__c,Needs_Replanning__c FROM Case WHERE Id=:queued.Id];
+        System.assertEquals('Unscheduled',saved.Scheduling_Status__c);
+        System.assertEquals(false,saved.Needs_Replanning__c);
+        System.assertEquals('Scheduled',[SELECT Scheduling_Status__c FROM Case WHERE Id=:billing.Id].Scheduling_Status__c);
+    }
+
+    @IsTest static void bulkReplanningSharesFreedCapacity() {
+        weekdays();
+        List<User> users=engineers();
+        Id typeId=Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Technical').getRecordTypeId();
+        List<Case> items=new List<Case>();List<Capacity__c> capacity=new List<Capacity__c>();
+        for(User engineer:users) {
+            capacity.add(new Capacity__c(Engineer__c=engineer.Id,Capacity_Date__c=MONDAY,Available_Hours__c=8));
+            capacity.add(new Capacity__c(Engineer__c=engineer.Id,Capacity_Date__c=MONDAY.addDays(1),Available_Hours__c=8));
+        }
+        for(Integer i=0;i<200;i++)items.add(new Case(Subject='Bulk replan '+i,OwnerId=users[Math.mod(i,20)].Id,
+            Status='New',Origin='Phone',Region__c='Benelux',RecordTypeId=typeId,Estimated_Effort_Hours__c=3));
+        insert items;insert capacity;
+        List<Case_to_Capacity_Mapping__c> old=new List<Case_to_Capacity_Mapping__c>();
+        for(Integer i=0;i<items.size();i++) {
+            Integer engineerIndex=Math.mod(i,20);
+            old.add(new Case_to_Capacity_Mapping__c(Case__c=items[i].Id,Capacity__c=capacity[2*engineerIndex].Id,
+                Work_Date__c=MONDAY,Planned_Hours__c=0.5));
+            old.add(new Case_to_Capacity_Mapping__c(Case__c=items[i].Id,Capacity__c=capacity[2*engineerIndex+1].Id,
+                Work_Date__c=MONDAY.addDays(1),Planned_Hours__c=0.5));
+        }
+        insert old;shareCases(items);
+        Set<Id> historyIds=new Set<Id>(),futureIds=new Set<Id>();
+        for(Case_to_Capacity_Mapping__c block:old){if(block.Work_Date__c==MONDAY)historyIds.add(block.Id);else futureIds.add(block.Id);}
+        Set<Id> ids=new Map<Id,Case>(items).keySet();
+        Test.startTest();
+        System.runAs(actor()) {
+            CaseSchedulingService.replanCases(ids);
+            System.assert(Limits.getQueries()<20);System.assert(Limits.getDmlStatements()<10);
+        }
+        Test.stopTest();
+        System.assertEquals(200,[SELECT count() FROM Case_to_Capacity_Mapping__c WHERE Id IN :historyIds]);
+        System.assertEquals(0,[SELECT count() FROM Case_to_Capacity_Mapping__c WHERE Id IN :futureIds]);
+        for(Case item:[SELECT Total_Planned_Hours__c,Scheduling_Status__c FROM Case WHERE Id IN :ids]){
+            System.assertEquals(3,item.Total_Planned_Hours__c);System.assertEquals('Scheduled',item.Scheduling_Status__c);
+        }
+        for(Capacity__c day:[SELECT Planned_Hours__c,Available_Hours__c FROM Capacity__c])System.assert(day.Planned_Hours__c<=day.Available_Hours__c);
     }
 
     @IsTest static void straightforwardAndRepeated() {

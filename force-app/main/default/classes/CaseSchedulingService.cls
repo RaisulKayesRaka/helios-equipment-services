@@ -5,6 +5,14 @@ public with sharing class CaseSchedulingService {
     @TestVisible private static Set<Date> workingDatesOverride;
 
     public static void planCases(Set<Id> caseIds) {
+        schedule(caseIds, false);
+    }
+
+    public static void replanCases(Set<Id> caseIds) {
+        schedule(caseIds, true);
+    }
+
+    private static void schedule(Set<Id> caseIds, Boolean rebuild) {
         if (caseIds == null || caseIds.isEmpty()) {
             return;
         }
@@ -21,16 +29,68 @@ public with sharing class CaseSchedulingService {
                 fail();
             }
             requireWrites();
+            if (rebuild) {
+                if (!Case_to_Capacity_Mapping__c.SObjectType.getDescribe().isDeletable()) {
+                    fail();
+                }
+                Set<Id> technicalIds = new Set<Id>();
+                for (Case item : requested) {
+                    if (item.RecordType.DeveloperName == 'Technical') {
+                        technicalIds.add(item.Id);
+                    }
+                }
+                Map<Id, Decimal> historicalHours = new Map<Id, Decimal>();
+                List<Case_to_Capacity_Mapping__c> futureWork = new List<Case_to_Capacity_Mapping__c>();
+                List<Case_to_Capacity_Mapping__c> oldWork = [
+                    SELECT Id, Case__c, Work_Date__c, Planned_Hours__c
+                    FROM Case_to_Capacity_Mapping__c WHERE Case__c IN :technicalIds WITH USER_MODE
+                ];
+                for (Case_to_Capacity_Mapping__c block : oldWork) {
+                    if (block.Work_Date__c > firstDate) {
+                        futureWork.add(block);
+                    } else {
+                        Decimal previous = historicalHours.containsKey(block.Case__c)
+                            ? historicalHours.get(block.Case__c) : 0;
+                        historicalHours.put(block.Case__c, previous + block.Planned_Hours__c);
+                    }
+                }
+                for (Case item : requested) {
+                    if (!item.IsClosed && item.Estimated_Effort_Hours__c != null
+                        && historicalHours.containsKey(item.Id)
+                        && item.Estimated_Effort_Hours__c < historicalHours.get(item.Id)) {
+                        throw new SchedulingException(System.Label.Case_Effort_Below_History);
+                    }
+                }
+                if (!futureWork.isEmpty()) {
+                    checkpoint = Database.setSavepoint();
+                    delete as user futureWork;
+                    requested = [
+                        SELECT Id, OwnerId, IsClosed, RecordType.DeveloperName,
+                               Estimated_Effort_Hours__c, Total_Planned_Hours__c
+                        FROM Case WHERE Id IN :caseIds WITH USER_MODE ORDER BY Id
+                    ];
+                }
+            }
             List<Case> candidates = new List<Case>();
             Set<Id> engineerIds = new Set<Id>();
+            List<Case> updates = new List<Case>();
             for (Case item : requested) {
                 if (!item.IsClosed && item.RecordType.DeveloperName == 'Technical'
                     && item.OwnerId.getSObjectType() == User.SObjectType) {
                     candidates.add(item);
                     engineerIds.add(item.OwnerId);
+                } else if (rebuild && !item.IsClosed && item.RecordType.DeveloperName == 'Technical') {
+                    updates.add(new Case(Id = item.Id, Scheduling_Status__c = 'Unscheduled',
+                                         Needs_Replanning__c = false));
                 }
             }
             if (candidates.isEmpty()) {
+                if (!updates.isEmpty()) {
+                    if (checkpoint == null) {
+                        checkpoint = Database.setSavepoint();
+                    }
+                    update as user updates;
+                }
                 return;
             }
             Map<Id, User> engineers = new Map<Id, User>([
@@ -38,7 +98,6 @@ public with sharing class CaseSchedulingService {
                 FROM User WHERE Id IN :engineerIds WITH USER_MODE
             ]);
             Set<Id> scheduledIds = new Set<Id>();
-            List<Case> updates = new List<Case>();
             for (Case item : candidates) {
                 User engineer = engineers.get(item.OwnerId);
                 if (engineer == null) {
@@ -112,7 +171,9 @@ public with sharing class CaseSchedulingService {
                     Scheduling_Status__c = outstanding == 0 ? 'Scheduled' : 'Unplaceable',
                     Needs_Replanning__c = false));
             }
-            checkpoint = Database.setSavepoint();
+            if (checkpoint == null) {
+                checkpoint = Database.setSavepoint();
+            }
             List<Capacity__c> newCapacity = newCapacityByDay.values();
             if (!newCapacity.isEmpty()) {
                 insert as user newCapacity;
@@ -131,7 +192,8 @@ public with sharing class CaseSchedulingService {
             if (checkpoint != null) {
                 Database.rollback(checkpoint);
             }
-            throw new SchedulingException(System.Label.Case_Scheduling_Error);
+            throw new SchedulingException(problem instanceof SchedulingException
+                ? problem.getMessage() : System.Label.Case_Scheduling_Error);
         }
     }
 
