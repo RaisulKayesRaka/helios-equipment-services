@@ -4,6 +4,48 @@ public with sharing class CaseSchedulingService {
     @TestVisible private static Date assignmentDateOverride;
     @TestVisible private static Set<Date> workingDatesOverride;
 
+    public static void handleCaseUpdates(List<Case> currentCases, Map<Id, Case> priorById) {
+        if (currentCases == null || currentCases.isEmpty() || priorById == null) {
+            return;
+        }
+        Set<Id> affected = new Set<Id>();
+        try {
+            Id technicalId = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName()
+                .get('Technical').getRecordTypeId();
+            for (Case item : currentCases) {
+                Case prior = priorById.get(item.Id);
+                if (prior == null || item.IsClosed || item.RecordTypeId != technicalId) {
+                    continue;
+                }
+                Boolean ownerChanged = item.OwnerId != prior.OwnerId;
+                Boolean userOwned = item.OwnerId.getSObjectType() == User.SObjectType;
+                Boolean userAssignment = ownerChanged && userOwned;
+                Boolean queueReturn = ownerChanged && !userOwned
+                    && prior.OwnerId.getSObjectType() == User.SObjectType;
+                Boolean priorPlan = prior.Scheduling_Status__c == 'Scheduled'
+                    || (prior.Scheduling_Status__c == 'Unplaceable'
+                        && prior.Total_Planned_Hours__c != null && prior.Total_Planned_Hours__c > 0)
+                    || prior.Needs_Replanning__c || prior.IsClosed;
+                Boolean effortChange = userOwned && priorPlan
+                    && item.Estimated_Effort_Hours__c != prior.Estimated_Effort_Hours__c;
+                if (userAssignment || queueReturn || effortChange) {
+                    affected.add(item.Id);
+                }
+            }
+            if (!affected.isEmpty()) {
+                replanCases(affected);
+            }
+        } catch (Exception problem) {
+            String message = problem instanceof SchedulingException
+                ? problem.getMessage() : System.Label.Case_Scheduling_Error;
+            for (Case item : currentCases) {
+                if (affected.isEmpty() || affected.contains(item.Id)) {
+                    item.addError(message);
+                }
+            }
+        }
+    }
+
     public static void planCases(Set<Id> caseIds) {
         schedule(caseIds, false);
     }
