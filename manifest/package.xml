@@ -48,6 +48,8 @@
         <members>Pricebook2-Price Book Layout</members>
         <members>PricebookEntry-Price Book Entry Layout</members>
         <members>Case-Case Layout</members>
+        <members>Case-Technical Case Layout</members>
+        <members>Case-Billing Case Layout</members>
         <members>Equipment__c-Equipment Layout</members>
         <members>Coverage_Plan__c-Coverage Plan Layout</members>
         <members>Equipment_Coverage__c-Equipment Coverage Layout</members>

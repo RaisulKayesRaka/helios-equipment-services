@@ -1059,11 +1059,11 @@
         <layout>Capacity__c-Capacity Layout</layout>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Case-Case Layout</layout>
+        <layout>Case-Billing Case Layout</layout>
         <recordType>Case.Billing</recordType>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Case-Case Layout</layout>
+        <layout>Case-Technical Case Layout</layout>
         <recordType>Case.Technical</recordType>
     </layoutAssignments>
     <layoutAssignments>

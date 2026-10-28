@@ -10,7 +10,7 @@
     </customPermissions>
     <description>Works the cases of the region, records skills, assigns cases to engineers and sees engineer capacity. Holds Reassign Cases.</description>
     <fieldPermissions>
-        <editable>false</editable>
+        <editable>true</editable>
         <field>Case.Equipment__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -20,7 +20,7 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>false</editable>
+        <editable>true</editable>
         <field>Case.Invoice_Reference__c</field>
         <readable>true</readable>
     </fieldPermissions>
