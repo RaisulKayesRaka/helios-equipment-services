@@ -9,6 +9,14 @@
         <value>We could not determine the case region. Please contact your Salesforce administrator and ask them to check the intake flow.</value>
     </labels>
     <labels>
+        <fullName>Coverage_Plan_Update_Error</fullName>
+        <categories>Error, Service</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Coverage Plan Update Error</shortDescription>
+        <value>We could not update equipment coverage. Contact your Salesforce administrator.</value>
+    </labels>
+    <labels>
         <fullName>Post_Win_Error_Message</fullName>
         <categories>Error, Sales</categories>
         <language>en_US</language>
