@@ -42,6 +42,26 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Mark_Assigned_Case_Unscheduled</name>
+        <label>Mark Assigned Case Unscheduled</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Scheduling_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Unscheduled</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Needs_Replanning__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
         <name>Mark_Closed_Technical_Unscheduled</name>
         <label>Mark Closed Technical Unscheduled</label>
         <locationX>0</locationX>
@@ -87,6 +107,9 @@
                 <elementReference>varBlankText</elementReference>
             </value>
         </assignmentItems>
+        <connector>
+            <targetReference>Capacity_Assignment_Changed</targetReference>
+        </connector>
     </assignments>
     <assignments>
         <name>Use_Contact_Email</name>
@@ -121,6 +144,16 @@
         </connector>
     </assignments>
     <customErrors>
+        <name>Show_Capacity_Lookup_Error</name>
+        <label>Show Capacity Lookup Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>{!$Label.Case_Capacity_Lookup_Error}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
         <name>Show_Closure_Required_Information</name>
         <label>Show Closure Required Information</label>
         <locationX>0</locationX>
@@ -150,6 +183,79 @@
             <isFieldError>false</isFieldError>
         </customErrorMessages>
     </customErrors>
+    <decisions>
+        <name>Assigned_User_Opted_Out</name>
+        <label>Assigned User Opted Out</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Scheduled User or Queue</defaultConnectorLabel>
+        <rules>
+            <name>Unscheduled_Capacity_User</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Assigned_Capacity_User.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Assigned_Capacity_User.Is_Scheduled__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Mark_Assigned_Case_Unscheduled</targetReference>
+            </connector>
+            <label>Unscheduled User</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Capacity_Assignment_Changed</name>
+        <label>Capacity Assignment Changed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>No Capacity Assignment</defaultConnectorLabel>
+        <rules>
+            <name>Check_Capacity_Owner</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>forCapacityAssignment</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Capacity_Technical_Type</targetReference>
+            </connector>
+            <label>Check Owner</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Capacity_Technical_Case</name>
+        <label>Capacity Technical Case</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Other Record Type</defaultConnectorLabel>
+        <rules>
+            <name>Capacity_Technical</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Capacity_Technical_Type.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Assigned_Capacity_User</targetReference>
+            </connector>
+            <label>Technical</label>
+        </rules>
+    </decisions>
     <decisions>
         <name>Check_Junk_Keywords</name>
         <label>Check Junk Keywords</label>
@@ -400,6 +506,9 @@
         <label>Lifecycle Change</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Capacity_Assignment_Changed</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>No Lifecycle Change</defaultConnectorLabel>
         <rules>
             <name>Reopened</name>
@@ -636,6 +745,11 @@
     <description>Preserve Email/Web junk handling and region inheritance on creation; enforce approved closure inputs with data-load bypass and reset Technical closure/reopening scheduling state.</description>
     <environments>Default</environments>
     <formulas>
+        <name>forCapacityAssignment</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(OR(ISNEW(), ISCHANGED({!$Record.OwnerId})), TEXT({!$Record.Status}) &lt;&gt; &quot;Closed&quot;)</expression>
+    </formulas>
+    <formulas>
         <name>forNewIntake</name>
         <dataType>Boolean</dataType>
         <expression>AND(ISNEW(), OR(TEXT({!$Record.Origin}) = &quot;Email&quot;, TEXT({!$Record.Origin}) = &quot;Web&quot;))</expression>
@@ -660,6 +774,68 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Assigned_Capacity_User</name>
+        <label>Get Assigned Capacity User</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assigned_User_Opted_Out</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Show_Capacity_Lookup_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Capacity_Technical_Type</name>
+        <label>Get Capacity Technical Type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Capacity_Technical_Case</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Show_Capacity_Lookup_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.RecordTypeId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Case</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Technical</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordLookups>
         <name>Get_Closure_Contact</name>
         <label>Get Closure Contact</label>
@@ -770,7 +946,7 @@
         <connector>
             <targetReference>New_Email_Or_Web_Case</targetReference>
         </connector>
-        <filterFormula>OR(ISNEW(), ISCHANGED({!$Record.Status}))</filterFormula>
+        <filterFormula>OR(ISNEW(), ISCHANGED({!$Record.Status}), ISCHANGED({!$Record.OwnerId}))</filterFormula>
         <object>Case</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>

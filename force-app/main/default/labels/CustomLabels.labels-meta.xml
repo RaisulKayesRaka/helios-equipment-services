@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
+        <fullName>Case_Capacity_Lookup_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Capacity Lookup Error</shortDescription>
+        <value>We couldn&apos;t check the engineer&apos;s scheduling settings. Try again or contact your administrator.</value>
+    </labels>
+    <labels>
         <fullName>Case_Closure_Required_Info</fullName>
         <categories>Error, Service</categories>
         <language>en_US</language>
