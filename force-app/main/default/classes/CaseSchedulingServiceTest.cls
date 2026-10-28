@@ -26,6 +26,8 @@ private class CaseSchedulingServiceTest {
         insert people;
         Id dispatcher = [SELECT Id FROM PermissionSet WHERE Name = 'HES_Service_Dispatcher'].Id;
         insert new PermissionSetAssignment(AssigneeId = people[20].Id, PermissionSetId = dispatcher);
+        Id fieldEngineer = [SELECT Id FROM PermissionSet WHERE Name = 'HES_Field_Engineer'].Id;
+        insert new PermissionSetAssignment(AssigneeId = people[0].Id, PermissionSetId = fieldEngineer);
         PermissionSet limited = new PermissionSet(Name='CAP05_No_Delete_Test', Label='CAP05 No Delete Test');
         insert limited;
         List<ObjectPermissions> grants = new List<ObjectPermissions>();
@@ -42,6 +44,8 @@ private class CaseSchedulingServiceTest {
                 PermissionsRead=true, PermissionsEdit=true)
         };
         insert new PermissionSetAssignment(AssigneeId=people[21].Id,PermissionSetId=limited.Id);
+        insert new CaseTeamRole(Name='Scheduling Test Access', AccessLevel='Edit',
+            PreferencesVisibleInCSP=false);
     }
 
     private static User actor() {
@@ -76,12 +80,8 @@ private class CaseSchedulingServiceTest {
         Id dispatcher = actor().Id;
         // Team access survives ownership changes; manual shares do not.
         List<CaseTeamRole> roles = [SELECT Id FROM CaseTeamRole WHERE Name='Scheduling Test Access'];
-        CaseTeamRole role;
-        if (roles.isEmpty()) {
-            role = new CaseTeamRole(Name='Scheduling Test Access', AccessLevel='Edit',
-                PreferencesVisibleInCSP=false);
-            insert role;
-        } else { role = roles[0]; }
+        System.assertEquals(1, roles.size(), 'Case Team role must be created in test setup');
+        CaseTeamRole role = roles[0];
         Set<Id> caseIds = new Map<Id,Case>(items).keySet();
         Set<Id> shared = new Set<Id>();
         for (CaseTeamMember member : [SELECT ParentId FROM CaseTeamMember
@@ -101,6 +101,38 @@ private class CaseSchedulingServiceTest {
         return [SELECT Work_Date__c, Planned_Hours__c, Capacity__c, Capacity__r.Capacity_Date__c,
                        Capacity__r.Engineer__c
                 FROM Case_to_Capacity_Mapping__c WHERE Case__c = :caseId ORDER BY Work_Date__c];
+    }
+
+    private static Case assertDerivedValues(Id caseId, User reader) {
+        // Independently aggregate the saved work, then prove the persona can read it.
+        Decimal total = 0;
+        Date firstDay;
+        Date lastDay;
+        List<Case_to_Capacity_Mapping__c> expected = segments(caseId);
+        for (Case_to_Capacity_Mapping__c block : expected) {
+            total += block.Planned_Hours__c;
+            if (firstDay == null || block.Work_Date__c < firstDay) firstDay = block.Work_Date__c;
+            if (lastDay == null || block.Work_Date__c > lastDay) lastDay = block.Work_Date__c;
+        }
+        Case saved;
+        System.runAs(reader) {
+            saved = [SELECT Estimated_Effort_Hours__c, Scheduling_Status__c,
+                Total_Planned_Hours__c, Planned_Start_Date__c, Planned_Finish_Date__c,
+                Outstanding_Effort_Hours__c FROM Case WHERE Id = :caseId WITH USER_MODE];
+            List<Case_to_Capacity_Mapping__c> visible = [SELECT Planned_Hours__c, Work_Date__c
+                FROM Case_to_Capacity_Mapping__c WHERE Case__c = :caseId WITH USER_MODE];
+            System.assertEquals(expected.size(), visible.size(), 'Persona must see all Case work');
+        }
+        System.assertEquals(total, saved.Total_Planned_Hours__c, 'Case total must match actual work');
+        System.assertEquals(firstDay, saved.Planned_Start_Date__c, 'Case start must match earliest work');
+        System.assertEquals(lastDay, saved.Planned_Finish_Date__c, 'Case finish must match latest work');
+        System.assertEquals(Math.max(saved.Estimated_Effort_Hours__c - total, 0),
+            saved.Outstanding_Effort_Hours__c);
+        if (saved.Scheduling_Status__c == 'Scheduled') {
+            System.assertEquals(saved.Estimated_Effort_Hours__c, total, 'A complete plan must reconcile');
+            System.assertEquals(0, saved.Outstanding_Effort_Hours__c);
+        }
+        return saved;
     }
 
     private static Case_to_Capacity_Mapping__c book(Case item, Id engineer, Date day, Decimal hours) {
@@ -315,6 +347,7 @@ private class CaseSchedulingServiceTest {
         System.assertEquals(0,[SELECT count() FROM Case_to_Capacity_Mapping__c WHERE Id=:obsolete.Id]);
         System.assertEquals(8,[SELECT Planned_Hours__c FROM Case_to_Capacity_Mapping__c WHERE Id=:hidden.Id].Planned_Hours__c);
         System.assertEquals(0,[SELECT Planned_Hours__c FROM Capacity__c WHERE Id=:obsolete.Capacity__c].Planned_Hours__c);
+        assertDerivedValues(item.Id, actor());
     }
 
     @IsTest static void effortChangesAndRepeatedReplanning() {
@@ -340,6 +373,7 @@ private class CaseSchedulingServiceTest {
         System.assertEquals(history.Id,work[0].Id);
         System.assertEquals(6,work[1].Planned_Hours__c);
         System.assertEquals(14,[SELECT Total_Planned_Hours__c FROM Case WHERE Id=:item.Id].Total_Planned_Hours__c);
+        assertDerivedValues(item.Id, actor());
     }
 
     @IsTest static void belowHistoryRejectsWholeBatch() {
@@ -420,6 +454,10 @@ private class CaseSchedulingServiceTest {
         shareCases(new List<Case>{item});
         item.Status='Closed';item.Closure_Reason__c='Junk';
         System.runAs(actor()){update item;}
+        Case closedValues = assertDerivedValues(item.Id, actor());
+        System.assertEquals(today.addDays(-1), closedValues.Planned_Start_Date__c);
+        System.assertEquals(today, closedValues.Planned_Finish_Date__c);
+        System.assertEquals(8, closedValues.Total_Planned_Hours__c);
         System.assertEquals(0,[SELECT count() FROM Case_to_Capacity_Mapping__c WHERE Id=:future.Id]);
         Set<Id> kept=new Set<Id>{past.Id,current.Id,otherFuture.Id};
         System.assertEquals(3,[SELECT count() FROM Case_to_Capacity_Mapping__c WHERE Id IN :kept]);
@@ -538,6 +576,47 @@ private class CaseSchedulingServiceTest {
         System.assertEquals(11, saved.Total_Planned_Hours__c);
         System.assertEquals(MONDAY, saved.Planned_Start_Date__c);
         System.assertEquals(MONDAY.addDays(1), saved.Planned_Finish_Date__c);
+        assertDerivedValues(item.Id, actor());
+        assertDerivedValues(item.Id, engineers()[0]);
+    }
+
+    @IsTest static void derivedValuesMoveWithEstimate() {
+        weekdays();
+        Case item = assignFromQueue(engineers()[0].Id, 11);
+        System.assertEquals(MONDAY.addDays(1), assertDerivedValues(item.Id, actor()).Planned_Finish_Date__c);
+        item.Estimated_Effort_Hours__c = 25;
+        System.runAs(actor()) { update item; }
+        Case extended = assertDerivedValues(item.Id, actor());
+        System.assertEquals(MONDAY.addDays(3), extended.Planned_Finish_Date__c);
+        System.assertEquals(25, extended.Total_Planned_Hours__c);
+        item.Estimated_Effort_Hours__c = 8;
+        System.runAs(actor()) { update item; }
+        Case shortened = assertDerivedValues(item.Id, engineers()[0]);
+        System.assertEquals(MONDAY, shortened.Planned_Start_Date__c);
+        System.assertEquals(MONDAY, shortened.Planned_Finish_Date__c);
+        System.assertEquals(8, shortened.Total_Planned_Hours__c);
+    }
+
+    @IsTest static void derivedValuesEmptyAndFullCleanup() {
+        Case item = makeCase(engineers()[0].Id, 8);
+        shareCases(new List<Case>{item});
+        Case empty = assertDerivedValues(item.Id, actor());
+        System.assertEquals('Unscheduled', empty.Scheduling_Status__c);
+        System.assertEquals(0, empty.Total_Planned_Hours__c);
+        System.assertEquals(null, empty.Planned_Start_Date__c);
+        System.assertEquals(null, empty.Planned_Finish_Date__c);
+        Date today;
+        System.runAs(actor()) { today = Date.today(); }
+        book(item, item.OwnerId, today.addDays(1), 8);
+        System.assertEquals(8, assertDerivedValues(item.Id, actor()).Total_Planned_Hours__c);
+        item.Status = 'Closed';
+        item.Closure_Reason__c = 'Junk';
+        System.runAs(actor()) { update item; }
+        Case cleaned = assertDerivedValues(item.Id, engineers()[0]);
+        System.assertEquals(0, cleaned.Total_Planned_Hours__c);
+        System.assertEquals(null, cleaned.Planned_Start_Date__c);
+        System.assertEquals(null, cleaned.Planned_Finish_Date__c);
+        System.assertEquals(8, cleaned.Outstanding_Effort_Hours__c);
     }
 
     @IsTest static void hiddenBookingAndLegacyCapacity() {
@@ -624,6 +703,9 @@ private class CaseSchedulingServiceTest {
         }
         System.assertEquals('Unplaceable', [SELECT Scheduling_Status__c FROM Case WHERE Id=:item.Id].Scheduling_Status__c);
         System.assert(work.size() > 0);
+        Case partial = assertDerivedValues(item.Id, actor());
+        System.assert(partial.Total_Planned_Hours__c > 0 && partial.Total_Planned_Hours__c < 600);
+        System.assert(partial.Outstanding_Effort_Hours__c > 0);
     }
 
     @IsTest static void nonWorkingStartAndNoWorkingDays() {
@@ -639,6 +721,11 @@ private class CaseSchedulingServiceTest {
         System.runAs(actor()) { CaseSchedulingService.planCases(new Set<Id>{impossible.Id}); }
         System.assertEquals(0, segments(impossible.Id).size());
         System.assertEquals('Unplaceable', [SELECT Scheduling_Status__c FROM Case WHERE Id=:impossible.Id].Scheduling_Status__c);
+        Case emptyPlan = assertDerivedValues(impossible.Id, actor());
+        System.assertEquals(0, emptyPlan.Total_Planned_Hours__c);
+        System.assertEquals(null, emptyPlan.Planned_Start_Date__c);
+        System.assertEquals(null, emptyPlan.Planned_Finish_Date__c);
+        System.assertEquals(8, emptyPlan.Outstanding_Effort_Hours__c);
     }
 
     @IsTest static void deniedAndDuplicateInputs() {
