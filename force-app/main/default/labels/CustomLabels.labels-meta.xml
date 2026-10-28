@@ -1,12 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
+        <fullName>Case_Closure_Required_Info</fullName>
+        <categories>Error, Service</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Closure Required Information</shortDescription>
+        <value>Before closing, enter a closure reason and a customer email (Contact Email or Web Email). Technical cases also require Equipment.</value>
+    </labels>
+    <labels>
+        <fullName>Case_Feedback_Body</fullName>
+        <categories>Service</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Feedback Body</shortDescription>
+        <value>Hello,
+
+Case {caseNumber} is now closed.
+How satisfied are you with our service? Please reply with a rating from 1 (very dissatisfied) to 5 (very satisfied), plus any comments.
+
+Thank you,
+Helios Equipment Services</value>
+    </labels>
+    <labels>
+        <fullName>Case_Feedback_Subject</fullName>
+        <categories>Service</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Feedback Subject</shortDescription>
+        <value>How did we do? Case {caseNumber}</value>
+    </labels>
+    <labels>
         <fullName>Case_Region_Lookup_Error</fullName>
         <categories>Error, Service</categories>
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Case Region Lookup Error</shortDescription>
         <value>We could not determine the case region. Please contact your Salesforce administrator and ask them to check the intake flow.</value>
+    </labels>
+    <labels>
+        <fullName>Case_Service_Lifecycle_Error</fullName>
+        <categories>Error, Service</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Service Lifecycle Error</shortDescription>
+        <value>We could not complete the case update. Please contact your Salesforce administrator.</value>
     </labels>
     <labels>
         <fullName>Coverage_Plan_Update_Error</fullName>
