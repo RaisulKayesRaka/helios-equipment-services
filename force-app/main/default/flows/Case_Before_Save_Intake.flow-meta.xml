@@ -60,6 +60,9 @@
                 <booleanValue>false</booleanValue>
             </value>
         </assignmentItems>
+        <connector>
+            <targetReference>END_ELEMENT_23</targetReference>
+        </connector>
     </assignments>
     <assignments>
         <name>Mark_Closed_Technical_Unscheduled</name>
@@ -80,6 +83,9 @@
                 <booleanValue>false</booleanValue>
             </value>
         </assignmentItems>
+        <connector>
+            <targetReference>END_ELEMENT_24</targetReference>
+        </connector>
     </assignments>
     <assignments>
         <name>Reset_Reopened_Technical_Case</name>
@@ -108,6 +114,7 @@
             </value>
         </assignmentItems>
         <connector>
+            <isGoTo>true</isGoTo>
             <targetReference>Capacity_Assignment_Changed</targetReference>
         </connector>
     </assignments>
@@ -148,6 +155,9 @@
         <label>Show Capacity Lookup Error</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <connector>
+            <targetReference>END_ELEMENT_30</targetReference>
+        </connector>
         <customErrorMessages>
             <errorMessage>{!$Label.Case_Capacity_Lookup_Error}</errorMessage>
             <isFieldError>false</isFieldError>
@@ -158,6 +168,9 @@
         <label>Show Closure Required Information</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <connector>
+            <targetReference>END_ELEMENT_31</targetReference>
+        </connector>
         <customErrorMessages>
             <errorMessage>{!$Label.Case_Closure_Required_Info}</errorMessage>
             <isFieldError>false</isFieldError>
@@ -168,6 +181,9 @@
         <label>Show Region Lookup Error</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <connector>
+            <targetReference>END_ELEMENT_32</targetReference>
+        </connector>
         <customErrorMessages>
             <errorMessage>{!$Label.Case_Region_Lookup_Error}</errorMessage>
             <isFieldError>false</isFieldError>
@@ -178,6 +194,9 @@
         <label>Show Service Lifecycle Error</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <connector>
+            <targetReference>END_ELEMENT_33</targetReference>
+        </connector>
         <customErrorMessages>
             <errorMessage>{!$Label.Case_Service_Lifecycle_Error}</errorMessage>
             <isFieldError>false</isFieldError>
@@ -188,6 +207,9 @@
         <label>Assigned User Opted Out</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>END_ELEMENT_25</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Scheduled User or Queue</defaultConnectorLabel>
         <rules>
             <name>Unscheduled_Capacity_User</name>
@@ -217,6 +239,9 @@
         <label>Capacity Assignment Changed</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>END_ELEMENT_26</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>No Capacity Assignment</defaultConnectorLabel>
         <rules>
             <name>Check_Capacity_Owner</name>
@@ -239,6 +264,9 @@
         <label>Capacity Technical Case</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>END_ELEMENT_27</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Other Record Type</defaultConnectorLabel>
         <rules>
             <name>Capacity_Technical</name>
@@ -363,6 +391,9 @@
         <label>Closing Technical Case</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>END_ELEMENT_28</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Billing</defaultConnectorLabel>
         <rules>
             <name>Technical_Closing</name>
@@ -386,6 +417,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Closure_Email_Available</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No Contact</defaultConnectorLabel>
@@ -436,6 +468,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Closing_Technical_Case</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Information Complete</defaultConnectorLabel>
@@ -536,6 +569,7 @@
                 </rightValue>
             </conditions>
             <connector>
+                <isGoTo>true</isGoTo>
                 <targetReference>Get_Lifecycle_Technical_Record_Type</targetReference>
             </connector>
             <label>Closing</label>
@@ -660,6 +694,9 @@
         <label>Reopened Technical Case</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>END_ELEMENT_29</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Billing</defaultConnectorLabel>
         <rules>
             <name>Technical_Reopened</name>
@@ -697,6 +734,7 @@
                 </rightValue>
             </conditions>
             <connector>
+                <isGoTo>true</isGoTo>
                 <targetReference>Closing_Technical_Case</targetReference>
             </connector>
             <label>Data Load Bypass</label>
@@ -723,6 +761,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Show_Service_Lifecycle_Error</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Missing Configuration</defaultConnectorLabel>
@@ -743,6 +782,61 @@
         </rules>
     </decisions>
     <description>Preserve Email/Web junk handling and region inheritance on creation; enforce approved closure inputs with data-load bypass and reset Technical closure/reopening scheduling state.</description>
+    <ends>
+        <name>END_ELEMENT_23</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_24</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_25</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_26</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_27</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_28</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_29</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_30</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_31</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_32</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_33</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
     <environments>Default</environments>
     <formulas>
         <name>forCapacityAssignment</name>
@@ -759,7 +853,7 @@
         <dataType>Boolean</dataType>
         <expression>AND(NOT(ISNEW()), TEXT({!$Record__Prior.Status}) = &quot;Closed&quot;, TEXT({!$Record.Status}) &lt;&gt; &quot;Closed&quot;)</expression>
     </formulas>
-    <interviewLabel>Case Before Save Intake and Lifecycle {!$Flow.CurrentDateTime}</interviewLabel>
+    <interviewLabel>Case Before Save Intake {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Case Before Save Intake</label>
     <processMetadataValues>
         <name>BuilderType</name>
@@ -808,6 +902,7 @@
             <targetReference>Capacity_Technical_Case</targetReference>
         </connector>
         <faultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Show_Capacity_Lookup_Error</targetReference>
         </faultConnector>
         <filterLogic>and</filterLogic>
@@ -870,6 +965,7 @@
             <targetReference>Technical_Record_Type_Found</targetReference>
         </connector>
         <faultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Show_Service_Lifecycle_Error</targetReference>
         </faultConnector>
         <filterLogic>and</filterLogic>
@@ -901,7 +997,6 @@
             <targetReference>Matched_Account_Has_Region</targetReference>
         </connector>
         <faultConnector>
-            <isGoTo>true</isGoTo>
             <targetReference>Show_Region_Lookup_Error</targetReference>
         </faultConnector>
         <filterLogic>and</filterLogic>
@@ -926,6 +1021,7 @@
             <targetReference>Matched_Contact_Has_Account</targetReference>
         </connector>
         <faultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Show_Region_Lookup_Error</targetReference>
         </faultConnector>
         <filterLogic>and</filterLogic>
