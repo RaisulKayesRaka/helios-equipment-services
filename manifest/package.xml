@@ -197,6 +197,7 @@
     </types>
     <types>
         <members>HES_Service_Reports/Planned_Hours_by_Engineer_and_Week</members>
+        <members>HES_Service_Reports/Covered_Work_by_Region_and_Month</members>
         <name>Report</name>
     </types>
     <version>68.0</version>
