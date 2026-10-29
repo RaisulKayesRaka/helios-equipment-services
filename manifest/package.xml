@@ -198,6 +198,7 @@
     <types>
         <members>HES_Service_Reports/Planned_Hours_by_Engineer_and_Week</members>
         <members>HES_Service_Reports/Covered_Work_by_Region_and_Month</members>
+        <members>HES_Service_Reports/Open_Cases_by_Effort_Band</members>
         <name>Report</name>
     </types>
     <version>68.0</version>
