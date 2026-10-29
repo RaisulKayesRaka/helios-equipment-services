@@ -118,6 +118,7 @@
         <members>Dispatchers_UK_and_Ireland</members>
         <members>Dispatchers_Southern_Europe</members>
         <members>HES_Service_Managers</members>
+        <members>HES_Sales_Managers</members>
         <name>Group</name>
     </types>
     <types>
@@ -193,12 +194,16 @@
     </types>
     <types>
         <members>HES_Service_Reports</members>
+        <members>HES_Sales_Reports</members>
         <name>ReportFolder</name>
     </types>
     <types>
         <members>HES_Service_Reports/Planned_Hours_by_Engineer_and_Week</members>
         <members>HES_Service_Reports/Covered_Work_by_Region_and_Month</members>
         <members>HES_Service_Reports/Open_Cases_by_Effort_Band</members>
+        <members>HES_Sales_Reports/Pipeline_by_Stage_and_Owner</members>
+        <members>HES_Sales_Reports/Discount_Distribution</members>
+        <members>HES_Sales_Reports/Approval_Turnaround</members>
         <name>Report</name>
     </types>
     <version>68.0</version>
