@@ -1,5 +1,119 @@
 @IsTest
 private class CaseSchedulingServiceTest {
+    @IsTest static void nightlyExclusionsOptOutAndPermissions() {
+        weekdays();
+        List<User> people = engineers();
+        Case item=makeCase(people[0].Id,8);
+        shareCases(new List<Case>{item});
+        Case_to_Capacity_Mapping__c past=book(item,people[0].Id,MONDAY.addDays(-1),2);
+        book(item,people[0].Id,MONDAY,3);
+        book(item,people[0].Id,MONDAY.addDays(1),3);
+        System.runAs(people[0]) {
+            System.assert(!Case_to_Capacity_Mapping__c.Completed__c.getDescribe().isUpdateable());
+            Boolean denied=false;
+            try { update as user new Case_to_Capacity_Mapping__c(Id=past.Id,Completed__c=true); }
+            catch (Exception expected) { denied=true; }
+            System.assert(denied);
+        }
+        people[0].Is_Scheduled__c=false;
+        System.runAs(new User(Id=UserInfo.getUserId())) { update people[0]; }
+        Test.startTest();
+        System.runAs(actor()) { CaseSchedulingService.rollForward(new List<Id>{item.Id}); }
+        Test.stopTest();
+        System.assertEquals(3,segments(item.Id).size());
+        Case saved=[SELECT Scheduling_Status__c,Needs_Replanning__c FROM Case WHERE Id=:item.Id];
+        System.assertEquals('Unscheduled',saved.Scheduling_Status__c);
+        System.assert(saved.Needs_Replanning__c);
+        Case closed=makeCase(people[1].Id,2);
+        shareCases(new List<Case>{closed});
+        book(closed,people[1].Id,Date.today().addDays(-1),2);
+        closed.Status='Closed';closed.Closure_Reason__c='Junk';update closed;
+        System.runAs(actor()) { CaseSchedulingService.rollForward(new List<Id>{closed.Id}); }
+        System.assertEquals(1,segments(closed.Id).size(),'Nightly must leave closed-case history untouched');
+    }
+
+    @IsTest static void nightlyWriteFailureRetainsBacklog() {
+        weekdays();
+        Case item=makeCase(engineers()[0].Id,8);
+        book(item,item.OwnerId,MONDAY.addDays(-1),8);
+        User denied=[SELECT Id FROM User WHERE Alias='cap3deny' LIMIT 1];
+        Id role=[SELECT Id FROM CaseTeamRole WHERE Name='Scheduling Test Access'].Id;
+        insert new CaseTeamMember(ParentId=item.Id,MemberId=denied.Id,TeamRoleId=role);
+        Boolean failed=false;
+        Test.startTest();
+        System.runAs(denied) {
+            try { CaseSchedulingService.rollForward(new List<Id>{item.Id}); }
+            catch(CaseSchedulingService.SchedulingException expected) {
+                failed=true;System.assertEquals(System.Label.Case_Nightly_Maintenance_Error,expected.getMessage());
+            }
+        }
+        Test.stopTest();
+        System.assert(failed);
+        System.assertEquals(1,segments(item.Id).size());
+        System.assertEquals(MONDAY.addDays(-1),segments(item.Id)[0].Work_Date__c);
+    }
+
+    @IsTest static void nightlyRolloverPreservesCompletionAndEngineer() {
+        weekdays();
+        List<User> people = engineers();
+        Case item = makeCase(people[1].Id, 18);
+        shareCases(new List<Case>{item});
+        Case_to_Capacity_Mapping__c done = book(item, people[0].Id, MONDAY.addDays(-2), 2);
+        System.runAs(actor()) {
+            update as user new Case_to_Capacity_Mapping__c(Id=done.Id, Completed__c=true);
+        }
+        book(item, people[0].Id, MONDAY.addDays(-1), 11);
+        book(item, people[1].Id, MONDAY, 5);
+        shareCases(new List<Case>{item});
+        Test.startTest();
+        System.runAs(actor()) { CaseSchedulingService.rollForward(new List<Id>{item.Id}); }
+        Test.stopTest();
+        System.assertEquals(1, [SELECT COUNT() FROM Case_to_Capacity_Mapping__c WHERE Id=:done.Id AND Completed__c=true WITH SYSTEM_MODE]);
+        List<Case_to_Capacity_Mapping__c> moved = [SELECT Work_Date__c, Planned_Hours__c,
+            Capacity__r.Engineer__c FROM Case_to_Capacity_Mapping__c WHERE Case__c=:item.Id
+            AND Work_Date__c>=:MONDAY AND Capacity__r.Engineer__c=:people[0].Id ORDER BY Work_Date__c];
+        System.assertEquals(2, moved.size());
+        System.assertEquals(8, moved[0].Planned_Hours__c);
+        System.assertEquals(3, moved[1].Planned_Hours__c);
+        Case saved = [SELECT Total_Planned_Hours__c, Needs_Replanning__c FROM Case WHERE Id=:item.Id];
+        System.assertEquals(18, saved.Total_Planned_Hours__c);
+        System.assert(saved.Needs_Replanning__c);
+        Integer countBefore = segments(item.Id).size();
+        System.runAs(actor()) { CaseSchedulingService.rollForward(new List<Id>{item.Id}); }
+        System.assertEquals(countBefore, segments(item.Id).size());
+    }
+
+    @IsTest static void nightlyBacklogAndHorizon() {
+        weekdays();
+        List<User> people = engineers();
+        List<Case> cases = new List<Case>();
+        Id technical = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Technical').getRecordTypeId();
+        for (Integer i=0; i<100; i++) cases.add(new Case(Subject='Nightly backlog', OwnerId=people[0].Id,
+            Status='New', Origin='Phone', Region__c='Benelux', Estimated_Effort_Hours__c=8, RecordTypeId=technical));
+        insert cases;
+        Capacity__c oldCapacity = new Capacity__c(Engineer__c=people[0].Id,Capacity_Date__c=MONDAY.addDays(-1),Available_Hours__c=8);
+        insert oldCapacity;
+        List<Case_to_Capacity_Mapping__c> backlog = new List<Case_to_Capacity_Mapping__c>();
+        for (Case item : cases) for (Integer n=0;n<4;n++) backlog.add(new Case_to_Capacity_Mapping__c(
+            Case__c=item.Id,Capacity__c=oldCapacity.Id,Work_Date__c=MONDAY.addDays(-1),Planned_Hours__c=2));
+        insert backlog;
+        shareCases(cases);
+        Set<Id> ids = new Map<Id,Case>(cases).keySet();
+        Test.startTest();
+        System.runAs(actor()) { CaseSchedulingService.rollForward(new List<Id>(ids)); }
+        Test.stopTest();
+        Decimal total = 0;
+        for (Case item : [SELECT Total_Planned_Hours__c,Needs_Replanning__c FROM Case WHERE Id IN :ids]) {
+            total += item.Total_Planned_Hours__c;
+            System.assert(item.Needs_Replanning__c);
+        }
+        System.assertEquals(800,total);
+        System.assert([SELECT COUNT() FROM Case WHERE Id IN :ids AND Scheduling_Status__c='Unplaceable']>0);
+        System.assert([SELECT COUNT() FROM Case_to_Capacity_Mapping__c WHERE Case__c IN :ids AND Work_Date__c<:MONDAY]>0);
+        for (Capacity__c capacity : [SELECT Available_Hours__c,Planned_Hours__c FROM Capacity__c WHERE Capacity_Date__c>=:MONDAY])
+            System.assert(capacity.Planned_Hours__c<=capacity.Available_Hours__c);
+    }
+
     private static final Date MONDAY = Date.newInstance(2026, 12, 7);
 
     @TestSetup static void setupUsers() {

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
         <fullName>Case_Effort_Below_History</fullName>
@@ -19,7 +19,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Case Capacity Lookup Error</shortDescription>
-        <value>We couldn&apos;t check the engineer&apos;s scheduling settings. Try again or contact your administrator.</value>
+        <value>We couldn't check the engineer's scheduling settings. Try again or contact your administrator.</value>
     </labels>
     <labels>
         <fullName>Case_Closure_Required_Info</fullName>
@@ -82,5 +82,19 @@ Helios Equipment Services</value>
         <protected>false</protected>
         <shortDescription>Post-Win Automation Error Message</shortDescription>
         <value>An error occurred while automatically provisioning equipment records and coverage for this won deal. Please notify your Salesforce administrator.</value>
+    </labels>
+    <labels>
+        <fullName>Case_Nightly_Maintenance_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case_Nightly_Maintenance_Error</shortDescription>
+        <value>Nightly scheduling maintenance could not finish. Existing work was preserved. Review the failed run and retry.</value>
+    </labels>
+    <labels>
+        <fullName>Case_Nightly_Maintenance_Failure_Subject</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case_Nightly_Maintenance_Failure_Subject</shortDescription>
+        <value>HES nightly scheduling maintenance needs attention</value>
     </labels>
 </CustomLabels>

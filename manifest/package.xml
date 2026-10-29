@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
         <members>*</members>
@@ -86,7 +86,7 @@
         <members>Capacity__c</members>
         <name>CustomTab</name>
     </types>
-        <types>
+    <types>
         <members>HES Base User</members>
         <name>Profile</name>
     </types>
@@ -97,6 +97,7 @@
         <members>HES_Service_Dispatcher</members>
         <members>HES_Field_Engineer</members>
         <members>HES_Service_Manager</members>
+        <members>HES_Nightly_Maintenance</members>
         <members>HES_Data_Load_Bypass</members>
         <name>PermissionSet</name>
     </types>
@@ -163,7 +164,7 @@
         <members>unfiled$public/Case_Web_Acknowledgement</members>
         <name>EmailTemplate</name>
     </types>
-        <types>
+    <types>
         <members>Opportunity_Sales_Path</members>
         <name>PathAssistant</name>
     </types>
@@ -178,6 +179,7 @@
         <members>Case_After_Save_Service_Lifecycle</members>
         <members>Coverage_Plan_After_Save</members>
         <members>Case_Skill_Populate_Key</members>
+        <members>Case_Nightly_Scheduling_Maintenance</members>
         <name>Flow</name>
     </types>
     <types>

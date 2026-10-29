@@ -7,6 +7,11 @@
     <description>Sees all cases, schedules and dashboards. Maintains equipment, coverage plans, skills and capacity. Sees cost and margin on opportunities.</description>
     <fieldPermissions>
         <editable>false</editable>
+        <field>Case_to_Capacity_Mapping__c.Completed__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Opportunity.Estimated_Cost__c</field>
         <readable>true</readable>
     </fieldPermissions>

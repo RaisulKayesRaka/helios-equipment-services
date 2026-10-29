@@ -352,6 +352,9 @@
     </relatedLists>
     <relatedLists>
         <fields>NAME</fields>
+        <fields>Work_Date__c</fields>
+        <fields>Planned_Hours__c</fields>
+        <fields>Completed__c</fields>
         <relatedList>Case_to_Capacity_Mapping__c.Case__c</relatedList>
     </relatedLists>
     <relatedObjects>ContactId</relatedObjects>

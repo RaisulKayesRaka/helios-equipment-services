@@ -54,6 +54,113 @@ public with sharing class CaseSchedulingService {
         schedule(caseIds, true);
     }
 
+    @InvocableMethod(label='Roll Forward Overdue Work')
+    public static void rollForward(List<Id> caseIds) {
+        if (caseIds == null || caseIds.isEmpty()) return;
+        Savepoint checkpoint;
+        try {
+            Date today = assignmentDateOverride == null ? Date.today() : assignmentDateOverride;
+            Date lastDate = today.addDays(59);
+            List<Case_to_Capacity_Mapping__c> overdue = [
+                SELECT Id, Case__c, Capacity__r.Engineer__c, Work_Date__c, Planned_Hours__c,
+                       Case__r.Total_Planned_Hours__c, Case__r.Estimated_Effort_Hours__c
+                FROM Case_to_Capacity_Mapping__c
+                WHERE Case__c IN :caseIds AND Case__r.IsClosed = false
+                    AND Completed__c = false AND Work_Date__c < :today
+                WITH USER_MODE FOR UPDATE
+            ];
+            if (overdue.isEmpty()) return;
+            requireWrites();
+            if (!Case_to_Capacity_Mapping__c.SObjectType.getDescribe().isUpdateable()
+                || !Case_to_Capacity_Mapping__c.SObjectType.getDescribe().isDeletable()) fail();
+            Set<Id> engineerIds = new Set<Id>();
+            for (Case_to_Capacity_Mapping__c block : overdue) engineerIds.add(block.Capacity__r.Engineer__c);
+            Map<Id, User> engineers = new Map<Id, User>([
+                SELECT Id, IsActive, Is_Scheduled__c, Daily_Working_Hours__c
+                FROM User WHERE Id IN :engineerIds WITH USER_MODE
+            ]);
+            Map<String, Capacity__c> capacities = new Map<String, Capacity__c>();
+            Map<String, Decimal> balances = new Map<String, Decimal>();
+            for (Capacity__c capacity : [
+                SELECT Id, Engineer__c, Capacity_Date__c, Available_Hours__c, Planned_Hours__c
+                FROM Capacity__c WHERE Engineer__c IN :engineerIds
+                    AND Capacity_Date__c >= :today AND Capacity_Date__c <= :lastDate
+                WITH USER_MODE FOR UPDATE
+            ]) {
+                String key = dayKey(capacity.Engineer__c, capacity.Capacity_Date__c);
+                if (capacities.containsKey(key) || capacity.Available_Hours__c == null
+                    || capacity.Available_Hours__c < 0 || capacity.Available_Hours__c > 24) fail();
+                capacities.put(key, capacity);
+                balances.put(key, Math.max(capacity.Available_Hours__c - capacity.Planned_Hours__c, 0));
+            }
+            List<Date> dates = getWorkingDates(today);
+            Map<String, Capacity__c> newCapacities = new Map<String, Capacity__c>();
+            List<Case_to_Capacity_Mapping__c> placed = new List<Case_to_Capacity_Mapping__c>();
+            List<String> keys = new List<String>();
+            List<Case_to_Capacity_Mapping__c> removed = new List<Case_to_Capacity_Mapping__c>();
+            List<Case_to_Capacity_Mapping__c> retained = new List<Case_to_Capacity_Mapping__c>();
+            Map<Id, Case> cases = new Map<Id, Case>();
+            for (Case_to_Capacity_Mapping__c block : overdue) {
+                User engineer = engineers.get(block.Capacity__r.Engineer__c);
+                if (engineer == null) fail();
+                Case outcome = cases.get(block.Case__c);
+                if (outcome == null) {
+                    outcome = new Case(Id=block.Case__c, Needs_Replanning__c=true, Scheduling_Status__c=
+                        block.Case__r.Total_Planned_Hours__c == block.Case__r.Estimated_Effort_Hours__c
+                            ? 'Scheduled' : 'Unplaceable');
+                    cases.put(block.Case__c, outcome);
+                }
+                if (!engineer.Is_Scheduled__c || !engineer.IsActive) {
+                    outcome.Scheduling_Status__c = 'Unscheduled';
+                    continue;
+                }
+                if (engineer.Daily_Working_Hours__c == null || engineer.Daily_Working_Hours__c <= 0
+                    || engineer.Daily_Working_Hours__c > 24) fail();
+                Decimal remainder = allocate(block.Case__c, engineer, block.Planned_Hours__c,
+                    dates, capacities, balances, newCapacities, placed, keys);
+                if (remainder == 0) removed.add(new Case_to_Capacity_Mapping__c(Id=block.Id));
+                else {
+                    retained.add(new Case_to_Capacity_Mapping__c(Id=block.Id, Planned_Hours__c=remainder));
+                    if (outcome.Scheduling_Status__c != 'Unscheduled') outcome.Scheduling_Status__c='Unplaceable';
+                }
+            }
+            checkpoint = Database.setSavepoint();
+            List<Capacity__c> created = newCapacities.values();
+            if (!created.isEmpty()) insert as user created;
+            capacities.putAll(newCapacities);
+            for (Integer i=0; i<placed.size(); i++) placed[i].Capacity__c=capacities.get(keys[i]).Id;
+            if (!removed.isEmpty()) delete as user removed;
+            if (!retained.isEmpty()) update as user retained;
+            if (!placed.isEmpty()) insert as user placed;
+            List<Case> updates = cases.values();
+            update as user updates;
+        } catch (Exception problem) {
+            if (checkpoint != null) Database.rollback(checkpoint);
+            throw new SchedulingException(System.Label.Case_Nightly_Maintenance_Error);
+        }
+    }
+
+    private static Decimal allocate(Id caseId, User engineer, Decimal outstanding, List<Date> dates,
+        Map<String, Capacity__c> capacities, Map<String, Decimal> balances,
+        Map<String, Capacity__c> created, List<Case_to_Capacity_Mapping__c> segments, List<String> keys) {
+        for (Date day : dates) {
+            if (outstanding == 0) break;
+            String key = dayKey(engineer.Id, day);
+            Decimal available = balances.containsKey(key) ? balances.get(key) : engineer.Daily_Working_Hours__c;
+            Decimal hours = Math.min(available, outstanding);
+            if (hours <= 0) continue;
+            if (!capacities.containsKey(key) && !created.containsKey(key)) {
+                created.put(key, new Capacity__c(Engineer__c=engineer.Id, Capacity_Date__c=day,
+                    Available_Hours__c=engineer.Daily_Working_Hours__c, Unique_Key__c=key));
+            }
+            segments.add(new Case_to_Capacity_Mapping__c(Case__c=caseId, Work_Date__c=day, Planned_Hours__c=hours));
+            keys.add(key);
+            balances.put(key, available-hours);
+            outstanding -= hours;
+        }
+        return outstanding;
+    }
+
     private static void schedule(Set<Id> caseIds, Boolean rebuild) {
         if (caseIds == null || caseIds.isEmpty()) {
             return;
@@ -186,29 +293,8 @@ public with sharing class CaseSchedulingService {
                 }
                 Decimal outstanding = Math.max(item.Estimated_Effort_Hours__c
                     - (item.Total_Planned_Hours__c == null ? 0 : item.Total_Planned_Hours__c), 0);
-                for (Date workDate : workingDates) {
-                    if (outstanding == 0) {
-                        break;
-                    }
-                    String key = dayKey(item.OwnerId, workDate);
-                    Decimal available = remainingByDay.containsKey(key)
-                        ? remainingByDay.get(key) : engineers.get(item.OwnerId).Daily_Working_Hours__c;
-                    Decimal hours = Math.min(available, outstanding);
-                    if (hours <= 0) {
-                        continue;
-                    }
-                    if (!capacityByDay.containsKey(key) && !newCapacityByDay.containsKey(key)) {
-                        newCapacityByDay.put(key, new Capacity__c(Engineer__c = item.OwnerId,
-                            Capacity_Date__c = workDate,
-                            Available_Hours__c = engineers.get(item.OwnerId).Daily_Working_Hours__c,
-                            Unique_Key__c = key));
-                    }
-                    segments.add(new Case_to_Capacity_Mapping__c(Case__c = item.Id,
-                        Work_Date__c = workDate, Planned_Hours__c = hours));
-                    segmentKeys.add(key);
-                    remainingByDay.put(key, available - hours);
-                    outstanding -= hours;
-                }
+                outstanding = allocate(item.Id, engineers.get(item.OwnerId), outstanding,
+                    workingDates, capacityByDay, remainingByDay, newCapacityByDay, segments, segmentKeys);
                 updates.add(new Case(Id = item.Id,
                     Scheduling_Status__c = outstanding == 0 ? 'Scheduled' : 'Unplaceable',
                     Needs_Replanning__c = false));
