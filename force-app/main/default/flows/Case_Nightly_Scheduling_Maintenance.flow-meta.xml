@@ -1,47 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <name>Notify_Maintenance_Failure</name>
-        <label>Notify Maintenance Failure</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <actionName>emailSimple</actionName>
-        <actionType>emailSimple</actionType>
-        <connector>
-            <targetReference>END_ELEMENT_4</targetReference>
-        </connector>
-        <faultConnector>
-            <targetReference>Record_Notification_Failure</targetReference>
-        </faultConnector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>emailAddresses</name>
-            <value>
-                <elementReference>$User.Email</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>emailSubject</name>
-            <value>
-                <elementReference>$Label.Case_Nightly_Maintenance_Failure_Subject</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>emailBody</name>
-            <value>
-                <elementReference>$Label.Case_Nightly_Maintenance_Error</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>senderType</name>
-            <value>
-                <stringValue>CurrentUser</stringValue>
-            </value>
-        </inputParameters>
-        <nameSegment>emailSimple</nameSegment>
-        <offset>0</offset>
-    </actionCalls>
-    <actionCalls>
         <name>Roll_Forward_Overdue_Work</name>
         <label>Roll Forward Overdue Work</label>
         <locationX>0</locationX>
@@ -51,9 +10,6 @@
         <connector>
             <targetReference>END_ELEMENT_5</targetReference>
         </connector>
-        <faultConnector>
-            <targetReference>Notify_Maintenance_Failure</targetReference>
-        </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>caseIds</name>
@@ -66,34 +22,8 @@
     </actionCalls>
     <apiVersion>68.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
-    <assignments>
-        <name>Record_Notification_Failure</name>
-        <label>Record Notification Failure</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>varMaintenanceFailure</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>$Label.Case_Nightly_Maintenance_Error</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>END_ELEMENT_6</targetReference>
-        </connector>
-    </assignments>
-    <ends>
-        <name>END_ELEMENT_4</name>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-    </ends>
     <ends>
         <name>END_ELEMENT_5</name>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-    </ends>
-    <ends>
-        <name>END_ELEMENT_6</name>
         <locationX>0</locationX>
         <locationY>0</locationY>
     </ends>
@@ -145,11 +75,4 @@
         <triggerType>Scheduled</triggerType>
     </start>
     <status>Active</status>
-    <variables>
-        <name>varMaintenanceFailure</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
 </Flow>
