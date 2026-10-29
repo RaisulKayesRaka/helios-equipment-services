@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Case</baseObject>
+    <category>cases</category>
+    <deployed>true</deployed>
+    <description>Cases and their planned work segments, including the capacity engineer and work date.</description>
+    <join>
+        <outerJoin>false</outerJoin>
+        <relationship>Case_to_Capacity_Mappings__r</relationship>
+    </join>
+    <label>Cases with Work Segments</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>CaseNumber</field>
+            <table>Case</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Subject</field>
+            <table>Case</table>
+        </columns>
+        <masterLabel>Cases</masterLabel>
+    </sections>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Case.Case_to_Capacity_Mappings__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Capacity__c</field>
+            <table>Case.Case_to_Capacity_Mappings__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Planned_Hours__c</field>
+            <table>Case.Case_to_Capacity_Mappings__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Work_Date__c</field>
+            <table>Case.Case_to_Capacity_Mappings__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Completed__c</field>
+            <table>Case.Case_to_Capacity_Mappings__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Capacity__c.Engineer__c.Name</field>
+            <table>Case.Case_to_Capacity_Mappings__r</table>
+        </columns>
+        <masterLabel>Work Segments</masterLabel>
+    </sections>
+</ReportType>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Case$CaseNumber</field>
+    </columns>
+    <columns>
+        <field>Case$Subject</field>
+    </columns>
+    <columns>
+        <field>Case.Case_to_Capacity_Mappings__r$Name</field>
+    </columns>
+    <columns>
+        <field>Case.Case_to_Capacity_Mappings__r$Capacity__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Case.Case_to_Capacity_Mappings__r$Planned_Hours__c</field>
+    </columns>
+    <columns>
+        <field>Case.Case_to_Capacity_Mappings__r$Completed__c</field>
+    </columns>
+    <description>Planned work segment hours by capacity engineer and calendar week.</description>
+    <format>Matrix</format>
+    <groupingsAcross>
+        <dateGranularity>Week</dateGranularity>
+        <field>Case.Case_to_Capacity_Mappings__r$Work_Date__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsAcross>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Case.Case_to_Capacity_Mappings__r$Capacity__c.Engineer__c.Name</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Planned Hours by Engineer and Week</name>
+    <params>
+        <name>co</name>
+        <value>0</value>
+    </params>
+    <reportType>Cases_with_Work_Segments__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Case.Case_to_Capacity_Mappings__r$Work_Date__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

@@ -117,6 +117,7 @@
         <members>Dispatchers_DACH</members>
         <members>Dispatchers_UK_and_Ireland</members>
         <members>Dispatchers_Southern_Europe</members>
+        <members>HES_Service_Managers</members>
         <name>Group</name>
     </types>
     <types>
@@ -185,6 +186,18 @@
     <types>
         <members>*</members>
         <name>CustomLabels</name>
+    </types>
+    <types>
+        <members>Cases_with_Work_Segments</members>
+        <name>ReportType</name>
+    </types>
+    <types>
+        <members>HES_Service_Reports</members>
+        <name>ReportFolder</name>
+    </types>
+    <types>
+        <members>HES_Service_Reports/Planned_Hours_by_Engineer_and_Week</members>
+        <name>Report</name>
     </types>
     <version>68.0</version>
 </Package>
