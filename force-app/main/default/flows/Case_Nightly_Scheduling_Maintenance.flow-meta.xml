@@ -3,10 +3,13 @@
     <actionCalls>
         <name>Notify_Maintenance_Failure</name>
         <label>Notify Maintenance Failure</label>
-        <locationX>440</locationX>
-        <locationY>300</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <actionName>emailSimple</actionName>
         <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>END_ELEMENT_4</targetReference>
+        </connector>
         <faultConnector>
             <targetReference>Record_Notification_Failure</targetReference>
         </faultConnector>
@@ -36,14 +39,18 @@
             </value>
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
     </actionCalls>
     <actionCalls>
         <name>Roll_Forward_Overdue_Work</name>
         <label>Roll Forward Overdue Work</label>
-        <locationX>176</locationX>
-        <locationY>200</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <actionName>CaseSchedulingService</actionName>
         <actionType>apex</actionType>
+        <connector>
+            <targetReference>END_ELEMENT_5</targetReference>
+        </connector>
         <faultConnector>
             <targetReference>Notify_Maintenance_Failure</targetReference>
         </faultConnector>
@@ -55,14 +62,15 @@
             </value>
         </inputParameters>
         <nameSegment>CaseSchedulingService</nameSegment>
+        <offset>0</offset>
     </actionCalls>
     <apiVersion>68.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>Record_Notification_Failure</name>
         <label>Record Notification Failure</label>
-        <locationX>700</locationX>
-        <locationY>400</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>varMaintenanceFailure</assignToReference>
             <operator>Assign</operator>
@@ -70,7 +78,25 @@
                 <elementReference>$Label.Case_Nightly_Maintenance_Error</elementReference>
             </value>
         </assignmentItems>
+        <connector>
+            <targetReference>END_ELEMENT_6</targetReference>
+        </connector>
     </assignments>
+    <ends>
+        <name>END_ELEMENT_4</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_5</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_6</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
     <environments>Default</environments>
     <interviewLabel>Case Nightly Scheduling Maintenance {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Case Nightly Scheduling Maintenance</label>
@@ -80,9 +106,15 @@
             <stringValue>LightningFlowBuilder</stringValue>
         </value>
     </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>50</locationX>
+        <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Roll_Forward_Overdue_Work</targetReference>
@@ -104,7 +136,9 @@
         </filters>
         <object>Case</object>
         <schedule>
+            <dayOfMonthToRun>0</dayOfMonthToRun>
             <frequency>Daily</frequency>
+            <frequencyNumber>0</frequencyNumber>
             <startDate>2026-10-30</startDate>
             <startTime>01:00:00.000Z</startTime>
         </schedule>

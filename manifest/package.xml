@@ -88,6 +88,7 @@
     </types>
     <types>
         <members>HES Base User</members>
+        <members>Admin</members>
         <name>Profile</name>
     </types>
     <types>
@@ -97,7 +98,6 @@
         <members>HES_Service_Dispatcher</members>
         <members>HES_Field_Engineer</members>
         <members>HES_Service_Manager</members>
-        <members>HES_Nightly_Maintenance</members>
         <members>HES_Data_Load_Bypass</members>
         <name>PermissionSet</name>
     </types>
