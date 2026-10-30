@@ -5,5 +5,10 @@
         <sharedTo>HES_Sales_Managers</sharedTo>
         <sharedToType>Group</sharedToType>
     </folderShares>
+    <folderShares>
+        <accessLevel>View</accessLevel>
+        <sharedTo>HES_Service_Managers</sharedTo>
+        <sharedToType>Group</sharedToType>
+    </folderShares>
     <name>HES Sales Reports</name>
 </ReportFolder>

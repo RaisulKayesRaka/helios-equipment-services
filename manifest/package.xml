@@ -201,10 +201,21 @@
         <members>HES_Service_Reports/Planned_Hours_by_Engineer_and_Week</members>
         <members>HES_Service_Reports/Covered_Work_by_Region_and_Month</members>
         <members>HES_Service_Reports/Open_Cases_by_Effort_Band</members>
+        <members>HES_Service_Reports/Coverage_Mix_by_Region</members>
         <members>HES_Sales_Reports/Pipeline_by_Stage_and_Owner</members>
         <members>HES_Sales_Reports/Discount_Distribution</members>
         <members>HES_Sales_Reports/Approval_Turnaround</members>
         <name>Report</name>
+    </types>
+    <types>
+        <members>HES_Service_Dashboards</members>
+        <members>HES_Sales_Dashboards</members>
+        <name>DashboardFolder</name>
+    </types>
+    <types>
+        <members>HES_Service_Dashboards/Service_Operations</members>
+        <members>HES_Sales_Dashboards/Sales_Performance</members>
+        <name>Dashboard</name>
     </types>
     <version>68.0</version>
 </Package>
