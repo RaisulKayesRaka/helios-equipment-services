@@ -195,6 +195,7 @@
     <types>
         <members>HES_Service_Reports</members>
         <members>HES_Sales_Reports</members>
+            <members>HES_Dispatch_Reports</members>
         <name>ReportFolder</name>
     </types>
     <types>
@@ -205,6 +206,8 @@
         <members>HES_Sales_Reports/Pipeline_by_Stage_and_Owner</members>
         <members>HES_Sales_Reports/Discount_Distribution</members>
         <members>HES_Sales_Reports/Approval_Turnaround</members>
+            <members>HES_Dispatch_Reports/Open_Cases_by_Queue_and_Owner</members>
+            <members>HES_Dispatch_Reports/Planned_Hours_Next_7_Days</members>
         <name>Report</name>
     </types>
     <types>
@@ -216,6 +219,23 @@
         <members>HES_Service_Dashboards/Service_Operations</members>
         <members>HES_Sales_Dashboards/Sales_Performance</members>
         <name>Dashboard</name>
+    </types>
+    <types>
+        <members>HES_Sales</members>
+        <members>HES_Service</members>
+        <name>CustomApplication</name>
+    </types>
+    <types>
+        <members>HES_Sales_Home</members>
+        <members>HES_Service_Home</members>
+        <members>HES_Sales_UtilityBar</members>
+        <members>HES_Service_UtilityBar</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>HES_Sales_Icon</members>
+        <members>HES_Service_Icon</members>
+        <name>ContentAsset</name>
     </types>
     <version>68.0</version>
 </Package>
