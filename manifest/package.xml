@@ -182,6 +182,7 @@
         <members>Coverage_Plan_After_Save</members>
         <members>Case_Skill_Populate_Key</members>
         <members>Case_Nightly_Scheduling_Maintenance</members>
+        <members>Get_Case_Email_Thread</members>
         <name>Flow</name>
     </types>
     <types>
@@ -230,12 +231,17 @@
         <members>HES_Service_Home</members>
         <members>HES_Sales_UtilityBar</members>
         <members>HES_Service_UtilityBar</members>
+        <members>Case_Record_Page</members>
         <name>FlexiPage</name>
     </types>
     <types>
         <members>HES_Sales_Icon</members>
         <members>HES_Service_Icon</members>
         <name>ContentAsset</name>
+    </types>
+    <types>
+        <members>Case_Summary</members>
+        <name>GenAiPromptTemplate</name>
     </types>
     <version>68.0</version>
 </Package>

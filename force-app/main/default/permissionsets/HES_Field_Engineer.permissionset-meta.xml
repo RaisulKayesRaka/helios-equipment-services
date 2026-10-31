@@ -4,7 +4,6 @@
         <application>HES_Service</application>
         <visible>true</visible>
     </applicationVisibilities>
-
     <applicationVisibilities>
         <application>standard__Service</application>
         <visible>true</visible>

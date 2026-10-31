@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>9kcEbg+ampjPjL2bz3jlRPFsrjaQGuAA0G7vUkJnkck=_1</activeVersionIdentifier>
+    <description>Three-sentence summary of a case and its email thread</description>
+    <developerName>Case_Summary</developerName>
+    <masterLabel>Case Summary</masterLabel>
+    <overridable>false</overridable>
+    <relatedEntity>Case</relatedEntity>
+    <relatedField>Case.AI_Summary__c</relatedField>
+    <templateVersions>
+        <content>You are a service assistant for Helios Equipment Services, which maintains industrial cooling and compressed-air equipment.
+
+Summarise the case below in exactly three sentences, in plain English.
+
+Rules:
+- Use only the information provided. Do not invent serial numbers, parts
+ or dates.
+- If something is not stated, say so briefly instead of guessing.
+- Do not include greetings, headings or bullet points.
+
+Case number: {!$Input:Case.CaseNumber}
+Subject: {!$Input:Case.Subject}
+Description: {!$Input:Case.Description}
+Equipment: {!$Input:Case.Equipment__r.Name}
+Coverage position: {!$Input:Case.Coverage_Position__c}
+Email thread: {!$Flow:Get_Case_Email_Thread.Prompt}
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>RelatedEntity</apiName>
+            <definition>SOBJECT://Case</definition>
+            <referenceName>Input:Case</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://Get_Case_Email_Thread</definition>
+            <description>Returns the email thread of a case for the Case Summary prompt</description>
+            <label>Get Case Email Thread</label>
+            <parameters>
+                <definition>SOBJECT://Case</definition>
+                <isRequired>true</isRequired>
+                <parameterName>RelatedEntity</parameterName>
+                <valueExpression>{!$Input:Case}</valueExpression>
+            </parameters>
+            <referenceName>Flow:Get_Case_Email_Thread</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>9kcEbg+ampjPjL2bz3jlRPFsrjaQGuAA0G7vUkJnkck=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__fieldCompletion</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

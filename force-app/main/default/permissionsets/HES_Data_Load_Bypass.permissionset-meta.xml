@@ -7,4 +7,8 @@
     <description>Holds the Bypass Validation Rules custom permission for the loading user. Never assign to a persona.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>HES Data Load Bypass</label>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>CreateAuditFields</name>
+    </userPermissions>
 </PermissionSet>

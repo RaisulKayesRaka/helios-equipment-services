@@ -68,7 +68,12 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>entityNames</name><valueList><valueListItems><value>Case</value></valueListItems></valueList>
+                    <name>entityNames</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>Case</value>
+                        </valueListItems>
+                    </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>maxRecords</name>

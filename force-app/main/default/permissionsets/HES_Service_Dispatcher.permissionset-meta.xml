@@ -4,7 +4,6 @@
         <application>HES_Service</application>
         <visible>true</visible>
     </applicationVisibilities>
-
     <applicationVisibilities>
         <application>standard__Service</application>
         <visible>true</visible>
@@ -18,6 +17,11 @@
         <name>Reassign_Cases</name>
     </customPermissions>
     <description>Works the cases of the region, records skills, assigns cases to engineers and sees engineer capacity. Holds Reassign Cases.</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Case.AI_Summary__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
         <field>Case.Equipment__c</field>

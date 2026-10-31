@@ -18,6 +18,10 @@
         <apexClass>CaseSchedulingServiceTest</apexClass>
         <enabled>false</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>SampleDataSeed</apexClass>
+        <enabled>false</enabled>
+    </classAccesses>
     <custom>true</custom>
     <description>Minimal baseline profile for every HES user. All persona access comes from permission sets.</description>
     <fieldPermissions>

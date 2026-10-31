@@ -4,12 +4,16 @@
         <application>HES_Service</application>
         <visible>true</visible>
     </applicationVisibilities>
-
     <applicationVisibilities>
         <application>standard__Service</application>
         <visible>true</visible>
     </applicationVisibilities>
     <description>Sees all cases, schedules and dashboards. Maintains equipment, coverage plans, skills and capacity. Sees cost and margin on opportunities.</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Case.AI_Summary__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
         <field>Case_to_Capacity_Mapping__c.Completed__c</field>

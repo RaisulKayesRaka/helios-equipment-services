@@ -8,6 +8,7 @@
     <columns>OPPORTUNITY.STAGE_NAME</columns>
     <columns>Deal_Health__c</columns>
     <columns>CORE.USERS.ALIAS</columns>
+    <columns>OPPORTUNITY.CREATED_DATE</columns>
     <filterScope>Everything</filterScope>
     <label>All Opportunities</label>
 </ListView>
