@@ -194,6 +194,10 @@
     </tabSettings>
     <userPermissions>
         <enabled>true</enabled>
+        <name>ExecutePromptTemplates</name>
+    </userPermissions>
+    <userPermissions>
+        <enabled>true</enabled>
         <name>LightningExperienceUser</name>
     </userPermissions>
     <userPermissions>

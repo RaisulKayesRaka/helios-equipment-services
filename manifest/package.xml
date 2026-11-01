@@ -183,6 +183,7 @@
         <members>Case_Skill_Populate_Key</members>
         <members>Case_Nightly_Scheduling_Maintenance</members>
         <members>Get_Case_Email_Thread</members>
+        <members>Draft_Customer_Reply</members>
         <name>Flow</name>
     </types>
     <types>
@@ -241,7 +242,12 @@
     </types>
     <types>
         <members>Case_Summary</members>
+        <members>Draft_Customer_Reply</members>
         <name>GenAiPromptTemplate</name>
+    </types>
+    <types>
+        <members>Case.Draft_Reply</members>
+        <name>QuickAction</name>
     </types>
     <version>68.0</version>
 </Package>

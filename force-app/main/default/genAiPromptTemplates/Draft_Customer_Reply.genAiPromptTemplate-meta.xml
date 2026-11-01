@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>9kcEbg+ampjPjL2bz3jlRPFsrjaQGuAA0G7vUkJnkck=_1</activeVersionIdentifier>
+    <description>Drafts a customer reply from the case, equipment and coverage position</description>
+    <developerName>Draft_Customer_Reply</developerName>
+    <masterLabel>Draft Customer Reply</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a customer service agent at Helios Equipment Services (HES), which maintains industrial cooling and compressed-air equipment. Write a draft email reply to the customer about the case below.
+
+Rules:
+- Use only the information provided. Do not invent dates, prices or parts.
+- Start with &quot;Dear {!$Input:Case.Contact.FirstName},&quot; and end with &quot;Kind regards, HES Service Team&quot;.
+- Paragraph 1: acknowledge the fault described and quote the case number.
+- Paragraph 2: state the coverage position, using the rules below.
+- Paragraph 3: say that an engineer will be in touch to arrange a visit.
+- Keep it under 150 words, in plain professional English. No bullet points.
+
+Coverage rules:
+- If the coverage position is &quot;Covered&quot;: say the visit is covered under the customer&apos;s current plan (name the service level) and there is no charge.
+- If &quot;Expired&quot;: say the plan ended on the end date shown, that this visit will be chargeable, and offer to discuss a coverage renewal.
+- If &quot;Not Covered&quot;: say the unit has no active coverage, that this visit will be chargeable, and offer to discuss a coverage plan.
+
+Case number: {!$Input:Case.CaseNumber}
+Subject: {!$Input:Case.Subject}
+Description: {!$Input:Case.Description}
+Unit: {!$Input:Equipment.Name} (serial: {!$Input:Equipment.Serial_Number__c})
+Product: {!$Input:Equipment.Product__r.Name}
+Last service date: {!$Input:Equipment.Last_Service_Date__c}
+Coverage position: {!$Input:CoveragePosition}
+Plan service level: {!$Input:Equipment.Current_Coverage_Plan__r.Service_Level__c}
+Plan end date: {!$Input:Equipment.Current_Coverage_Plan__r.End_Date__c}
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>Case</apiName>
+            <definition>SOBJECT://Case</definition>
+            <masterLabel>Case</masterLabel>
+            <referenceName>Input:Case</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Equipment</apiName>
+            <definition>SOBJECT://Equipment__c</definition>
+            <masterLabel>Equipment</masterLabel>
+            <referenceName>Input:Equipment</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>CoveragePosition</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>CoveragePosition</masterLabel>
+            <referenceName>Input:CoveragePosition</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>9kcEbg+ampjPjL2bz3jlRPFsrjaQGuAA0G7vUkJnkck=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

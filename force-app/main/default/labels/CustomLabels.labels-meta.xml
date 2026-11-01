@@ -97,4 +97,28 @@ Helios Equipment Services</value>
         <shortDescription>Case_Nightly_Maintenance_Failure_Subject</shortDescription>
         <value>HES nightly scheduling maintenance needs attention</value>
     </labels>
+    <labels>
+        <fullName>AI_Reply_Case_Not_Found</fullName>
+        <categories>AI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AI Reply Case Not Found</shortDescription>
+        <value>The case could not be found or you do not have access to it.</value>
+    </labels>
+    <labels>
+        <fullName>AI_Reply_No_Equipment</fullName>
+        <categories>AI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AI Reply No Equipment</shortDescription>
+        <value>Link equipment to this case before drafting a reply.</value>
+    </labels>
+    <labels>
+        <fullName>AI_Reply_Unavailable</fullName>
+        <categories>AI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AI Reply Unavailable</shortDescription>
+        <value>The reply draft could not be generated. Please try again later.</value>
+    </labels>
 </CustomLabels>
