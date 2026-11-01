@@ -389,6 +389,7 @@
         <fields>CASES.PRIORITY</fields>
         <fields>CASES.CREATED_DATE_DATE_ONLY</fields>
         <fields>CASES.STATUS</fields>
+        <fields>Coverage_Position__c</fields>
         <fields>OWNER_NAME</fields>
         <relatedList>RelatedCaseList</relatedList>
     </relatedLists>
@@ -424,10 +425,15 @@
     </relatedLists>
     <relatedLists>
         <fields>NAME</fields>
+        <fields>Serial_Number__c</fields>
+        <fields>Status__c</fields>
+        <fields>Last_Service_Date__c</fields>
         <relatedList>Equipment__c.Account__c</relatedList>
     </relatedLists>
     <relatedLists>
         <fields>NAME</fields>
+        <fields>Status__c</fields>
+        <fields>End_Date__c</fields>
         <relatedList>Coverage_Plan__c.Account__c</relatedList>
     </relatedLists>
     <relatedObjects>ParentId</relatedObjects>
