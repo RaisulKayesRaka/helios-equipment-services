@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>9kcEbg+ampjPjL2bz3jlRPFsrjaQGuAA0G7vUkJnkck=_1</activeVersionIdentifier>
+    <description>Fixed-structure pre-call briefing: open opportunities, open cases, installed equipment</description>
+    <developerName>Account_Briefing</developerName>
+    <masterLabel>Account Briefing</masterLabel>
+    <overridable>false</overridable>
+    <relatedEntity>Account</relatedEntity>
+    <templateVersions>
+        <content>You are preparing a pre-call briefing as HTML rich text for a Helios Equipment Services sales representative. Write the briefing using exactly the four sections below, in this order, with these exact headings. Use only the data provided. Never invent records, numbers or dates. If a section has no data, write &quot;None&quot; under its heading.
+
+Account: {!$Input:Account.Name}
+Region: {!$Input:Account.Region__c}
+
+Open opportunities (exclude any opportunity that is closed):
+{!$RelatedList:Account.Opportunities.Records}
+
+Open cases (exclude any case whose Status is Closed):
+{!$RelatedList:Account.Cases.Records}
+
+Installed equipment:
+{!$RelatedList:Account.Equipment__r.Records}
+
+Coverage plans:
+{!$RelatedList:Account.Coverage_Plans__r.Records}
+
+Output format (follow it exactly):
+
+&lt;h3&gt;1. Open opportunities&lt;/h3&gt;
+State the number of open opportunities, then one line per opportunity: name, stage, amount, close date. Flag any with Deal Health &quot;At Risk&quot; or Discount Approval Status &quot;Pending&quot;.
+
+&lt;h3&gt;2. Open cases&lt;/h3&gt;
+State the number of open cases, then one line per case: case number, subject, status, coverage position. Highlight any case with coverage position &quot;Expired&quot; or &quot;Not Covered&quot;, because that work is chargeable.
+
+&lt;h3&gt;3. Installed equipment&lt;/h3&gt;
+State the number of installed units (Status = Installed). List units by product with serial number and last service date. Then summarise the coverage plans: how many are Active, and the earliest End Date among Active plans. Report dates exactly as given and do not decide whether a plan has expired.
+
+&lt;h3&gt;4. Suggested talking points&lt;/h3&gt;
+Exactly three short bullet points based only on the data above.
+
+Keep the whole briefing under 250 words. Be factual and neutral in tone.
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>objectToSummarize</apiName>
+            <definition>SOBJECT://Account</definition>
+            <referenceName>Input:Account</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getRelatedList</definition>
+            <description>Gets a related list for the specified parent record id and related list name</description>
+            <label>Opportunities</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>parentRecordId</parameterName>
+                <valueExpression>{!$Input:Account.Id}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>relatedListName</parameterName>
+                <valueExpression>Opportunities</valueExpression>
+            </parameters>
+            <referenceName>RelatedList:Account.Opportunities.Records</referenceName>
+        </templateDataProviders>
+        <templateDataProviders>
+            <definition>invocable://getRelatedList</definition>
+            <description>Gets a related list for the specified parent record id and related list name</description>
+            <label>Cases</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>parentRecordId</parameterName>
+                <valueExpression>{!$Input:Account.Id}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>relatedListName</parameterName>
+                <valueExpression>Cases</valueExpression>
+            </parameters>
+            <referenceName>RelatedList:Account.Cases.Records</referenceName>
+        </templateDataProviders>
+        <templateDataProviders>
+            <definition>invocable://getRelatedList</definition>
+            <description>Gets a related list for the specified parent record id and related list name</description>
+            <label>Equipment</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>parentRecordId</parameterName>
+                <valueExpression>{!$Input:Account.Id}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>relatedListName</parameterName>
+                <valueExpression>Equipment__r</valueExpression>
+            </parameters>
+            <referenceName>RelatedList:Account.Equipment__r.Records</referenceName>
+        </templateDataProviders>
+        <templateDataProviders>
+            <definition>invocable://getRelatedList</definition>
+            <description>Gets a related list for the specified parent record id and related list name</description>
+            <label>Coverage Plans</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>parentRecordId</parameterName>
+                <valueExpression>{!$Input:Account.Id}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>relatedListName</parameterName>
+                <valueExpression>Coverage_Plans__r</valueExpression>
+            </parameters>
+            <referenceName>RelatedList:Account.Coverage_Plans__r.Records</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>9kcEbg+ampjPjL2bz3jlRPFsrjaQGuAA0G7vUkJnkck=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__recordSummary</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

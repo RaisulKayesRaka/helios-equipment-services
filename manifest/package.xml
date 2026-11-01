@@ -243,6 +243,7 @@
     <types>
         <members>Case_Summary</members>
         <members>Draft_Customer_Reply</members>
+        <members>Account_Briefing</members>
         <name>GenAiPromptTemplate</name>
     </types>
     <types>
