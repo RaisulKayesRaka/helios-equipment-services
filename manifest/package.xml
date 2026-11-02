@@ -50,6 +50,7 @@
         <members>Case-Case Layout</members>
         <members>Case-Technical Case Layout</members>
         <members>Case-Billing Case Layout</members>
+        <members>Knowledge__kav-Knowledge Layout</members>
         <members>Equipment__c-Equipment Layout</members>
         <members>Coverage_Plan__c-Coverage Plan Layout</members>
         <members>Equipment_Coverage__c-Equipment Coverage Layout</members>
@@ -77,6 +78,7 @@
         <members>Case_Skill__c</members>
         <members>Capacity__c</members>
         <members>Case_to_Capacity_Mapping__c</members>
+        <members>Knowledge__kav</members>
         <name>CustomObject</name>
     </types>
     <types>
@@ -249,6 +251,18 @@
     <types>
         <members>Case.Draft_Reply</members>
         <name>QuickAction</name>
+    </types>
+    <types>
+        <members>HES_Support_Agent</members>
+        <name>AiAgentDefinition</name>
+    </types>
+    <types>
+        <members>HES_Support_Agent#2</members>
+        <name>AiAgentDefinitionVersion</name>
+    </types>
+    <types>
+        <members>HES_Support_Agent_2</members>
+        <name>AiAuthoringBundle</name>
     </types>
     <version>68.0</version>
 </Package>
