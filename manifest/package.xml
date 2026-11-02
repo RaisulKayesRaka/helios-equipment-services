@@ -258,10 +258,12 @@
     </types>
     <types>
         <members>HES_Support_Agent#2</members>
+        <members>HES_Support_Agent#4</members>
         <name>AiAgentDefinitionVersion</name>
     </types>
     <types>
         <members>HES_Support_Agent_2</members>
+        <members>HES_Support_Agent_4</members>
         <name>AiAuthoringBundle</name>
     </types>
     <version>68.0</version>
