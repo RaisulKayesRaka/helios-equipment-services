@@ -191,6 +191,7 @@
         <members>Get_Case_Email_Thread</members>
         <members>Draft_Customer_Reply</members>
         <members>Create_Service_Case</members>
+        <members>View_Account_Briefing</members>
         <name>Flow</name>
     </types>
     <types>
@@ -255,6 +256,7 @@
     </types>
     <types>
         <members>Case.Draft_Reply</members>
+        <members>Account.Account_Briefing</members>
         <name>QuickAction</name>
     </types>
     <types>

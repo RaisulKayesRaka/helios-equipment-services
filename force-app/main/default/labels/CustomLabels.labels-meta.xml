@@ -19,7 +19,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Case Capacity Lookup Error</shortDescription>
-        <value>We couldn&apos;t check the engineer&apos;s scheduling settings. Try again or contact your administrator.</value>
+        <value>We couldn't check the engineer's scheduling settings. Try again or contact your administrator.</value>
     </labels>
     <labels>
         <fullName>Case_Closure_Required_Info</fullName>
@@ -216,5 +216,19 @@ Helios Equipment Services</value>
         <protected>false</protected>
         <shortDescription>AI Case Created</shortDescription>
         <value>Your technical service case has been created.</value>
+    </labels>
+    <labels>
+        <fullName>AI_Account_Briefing_Unavailable</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AI Account Briefing Unavailable</shortDescription>
+        <value>The account briefing could not be generated. Try again, or ask your administrator to check your access.</value>
+    </labels>
+    <labels>
+        <fullName>AI_Account_Briefing_Account_Unavailable</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AI Account Briefing Account Unavailable</shortDescription>
+        <value>This account is unavailable or you don't have permission to read it.</value>
     </labels>
 </CustomLabels>
