@@ -102,6 +102,7 @@
         <members>HES_Service_Manager</members>
         <members>HES_Data_Load_Bypass</members>
         <members>HES_Coverage_Lookup</members>
+        <members>HES_Case_Creation</members>
         <name>PermissionSet</name>
     </types>
     <types>
@@ -145,6 +146,7 @@
     <types>
         <members>LeadStatus</members>
         <members>LeadSource</members>
+        <members>CaseOrigin</members>
         <members>OpportunityStage</members>
         <name>StandardValueSet</name>
     </types>
@@ -187,6 +189,7 @@
         <members>Case_Nightly_Scheduling_Maintenance</members>
         <members>Get_Case_Email_Thread</members>
         <members>Draft_Customer_Reply</members>
+        <members>Create_Service_Case</members>
         <name>Flow</name>
     </types>
     <types>
@@ -261,12 +264,14 @@
         <members>HES_Support_Agent#2</members>
         <members>HES_Support_Agent#4</members>
         <members>HES_Support_Agent#5</members>
+        <members>HES_Support_Agent#7</members>
         <name>AiAgentDefinitionVersion</name>
     </types>
     <types>
         <members>HES_Support_Agent_2</members>
         <members>HES_Support_Agent_4</members>
         <members>HES_Support_Agent_5</members>
+        <members>HES_Support_Agent_7</members>
         <name>AiAuthoringBundle</name>
     </types>
     <version>68.0</version>

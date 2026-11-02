@@ -161,4 +161,60 @@ Helios Equipment Services</value>
         <shortDescription>AI Coverage Not Covered</shortDescription>
         <value>Not Covered</value>
     </labels>
+    <labels>
+        <fullName>AI_Case_Input_Required</fullName>
+        <categories>AI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AI Case Input Required</shortDescription>
+        <value>Please provide an account, a short subject and a description of the issue before creating a case.</value>
+    </labels>
+    <labels>
+        <fullName>AI_Case_Account_Unavailable</fullName>
+        <categories>AI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AI Case Account Unavailable</shortDescription>
+        <value>The account could not be found among the records you can access. No case was created.</value>
+    </labels>
+    <labels>
+        <fullName>AI_Case_Equipment_Unavailable</fullName>
+        <categories>AI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AI Case Equipment Unavailable</shortDescription>
+        <value>The equipment could not be confirmed for the selected account from the records you can access. No case was created.</value>
+    </labels>
+    <labels>
+        <fullName>AI_Case_Configuration_Unavailable</fullName>
+        <categories>AI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AI Case Configuration Unavailable</shortDescription>
+        <value>Case creation is unavailable because the Technical case type or service queue could not be resolved. No case was created.</value>
+    </labels>
+    <labels>
+        <fullName>AI_Case_Create_Failed</fullName>
+        <categories>AI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AI Case Create Failed</shortDescription>
+        <value>The case could not be created from the supplied details and your current access. No case was created. Please review the details or contact a dispatcher.</value>
+    </labels>
+    <labels>
+        <fullName>AI_Case_Number_Unavailable</fullName>
+        <categories>AI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AI Case Number Unavailable</shortDescription>
+        <value>The case was created, but its case number could not be retrieved. Do not submit it again; check Cases or ask a dispatcher for the reference.</value>
+    </labels>
+    <labels>
+        <fullName>AI_Case_Created</fullName>
+        <categories>AI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AI Case Created</shortDescription>
+        <value>Your technical service case has been created.</value>
+    </labels>
 </CustomLabels>

@@ -1,0 +1,35 @@
+{
+  "required" : [ "accountId", "caseSubject", "caseDescription" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "accountId" : {
+      "title" : "Account Id",
+      "description" : "Account Id obtained from accessible Salesforce records. Never guess or ask the user to invent an Id.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "caseDescription" : {
+      "title" : "Case Description",
+      "description" : "Issue description provided by the user, at most 32000 characters. Do not invent details.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "caseSubject" : {
+      "title" : "Case Subject",
+      "description" : "Concise issue summary from the user's request, at most 255 characters.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "equipmentId" : {
+      "title" : "Equipment Id",
+      "description" : "Optional Equipment Id from accessible records for the selected Account. Omit when no equipment was requested.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

@@ -1,0 +1,38 @@
+{
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "coverageAvailable" : {
+      "title" : "Coverage Available",
+      "description" : "True only when coverage was determined from accessible records. When false, do not infer whether any record exists.",
+      "lightning:type" : "lightning__booleanType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "coverageEndDate" : {
+      "title" : "Coverage End Date",
+      "description" : "Accessible linked plan end date. Null when no linked plan or no disclosure is allowed.",
+      "lightning:type" : "lightning__dateType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : true,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "coveragePosition" : {
+      "title" : "Coverage Position",
+      "description" : "Covered, Expired or Not Covered. Null when coverage cannot be confirmed or disclosed.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : true,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "message" : {
+      "title" : "Message",
+      "description" : "Safe explanation or request for missing serial number. Display this when coverageAvailable is false.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : true,
+      "copilotAction:isUsedByPlanner" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}
