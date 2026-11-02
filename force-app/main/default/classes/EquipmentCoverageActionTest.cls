@@ -5,6 +5,7 @@ private class EquipmentCoverageActionTest {
         List<PermissionSet> baselines = [
             SELECT ProfileId FROM PermissionSet
             WHERE IsOwnedByProfile = true
+                AND IsCustom = true
                 AND Profile.UserLicense.Name = 'Salesforce'
                 AND PermissionsModifyAllData = false AND PermissionsViewAllData = false
                 AND Id NOT IN (SELECT ParentId FROM ObjectPermissions
@@ -12,30 +13,12 @@ private class EquipmentCoverageActionTest {
             LIMIT 1
         ];
         Assert.areEqual(1, baselines.size(), 'A minimal Salesforce profile without Account Read is required.');
-        PermissionSet flsBaseline = [
-            SELECT Id, ProfileId FROM PermissionSet
-            WHERE IsOwnedByProfile=true AND IsCustom=true
-                AND Profile.UserLicense.Name='Salesforce'
-                AND PermissionsModifyAllData=false AND PermissionsViewAllData=false
-                AND Id IN (SELECT ParentId FROM FieldPermissions
-                    WHERE Field='Equipment__c.Serial_Number__c' AND PermissionsRead=true)
-            LIMIT 1
-        ];
-        // This setup-data change is isolated to the test transaction and rolled back.
-        // All existing Salesforce profiles currently grant this field by default.
-        FieldPermissions serialGrant = [
-            SELECT Id, PermissionsRead, PermissionsEdit FROM FieldPermissions
-            WHERE ParentId=:flsBaseline.Id AND Field='Equipment__c.Serial_Number__c'
-        ];
-        serialGrant.PermissionsEdit=false;
-        serialGrant.PermissionsRead=false;
-        update serialGrant;
         List<User> users = new List<User>();
         for (String alias : new List<String>{'a6allow', 'a6noacc', 'a6nofld'}) {
             users.add(new User(Alias=alias, LastName=alias,
                 Email=alias+'@example.test',
                 Username=alias+'.'+UserInfo.getOrganizationId()+'.'+Datetime.now().getTime()+'@example.test',
-                ProfileId=alias=='a6nofld' ? flsBaseline.ProfileId : baselines[0].ProfileId, TimeZoneSidKey='Europe/Brussels',
+                ProfileId=baselines[0].ProfileId, TimeZoneSidKey='Europe/Brussels',
                 LocaleSidKey='en_US', EmailEncodingKey='UTF-8', LanguageLocaleKey='en_US'));
         }
         insert users;

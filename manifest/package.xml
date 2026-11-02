@@ -103,6 +103,7 @@
         <members>HES_Data_Load_Bypass</members>
         <members>HES_Coverage_Lookup</members>
         <members>HES_Case_Creation</members>
+        <members>HES_AGENT_USER</members>
         <name>PermissionSet</name>
     </types>
     <types>

@@ -138,6 +138,12 @@ private class CaseSchedulingServiceTest {
                 Daily_Working_Hours__c = 8, Is_Scheduled__c = true));
         }
         insert people;
+        Id promptLicense = [SELECT Id FROM PermissionSetLicense
+            WHERE DeveloperName='EinsteinGPTPromptTemplatesPsl'].Id;
+        insert new List<PermissionSetLicenseAssign>{
+            new PermissionSetLicenseAssign(AssigneeId=people[20].Id,PermissionSetLicenseId=promptLicense),
+            new PermissionSetLicenseAssign(AssigneeId=people[0].Id,PermissionSetLicenseId=promptLicense)
+        };
         Id dispatcher = [SELECT Id FROM PermissionSet WHERE Name = 'HES_Service_Dispatcher'].Id;
         insert new PermissionSetAssignment(AssigneeId = people[20].Id, PermissionSetId = dispatcher);
         Id fieldEngineer = [SELECT Id FROM PermissionSet WHERE Name = 'HES_Field_Engineer'].Id;

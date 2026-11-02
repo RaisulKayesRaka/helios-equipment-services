@@ -39,6 +39,10 @@
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
+        <apexClass>HESAgentPermissionsTest</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>ServiceCaseCreationFlowTest</apexClass>
         <enabled>true</enabled>
     </classAccesses>
