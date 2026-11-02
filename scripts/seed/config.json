@@ -1,0 +1,123 @@
+{
+  "targetOrg": "HES-DEV",
+  "apiVersion": "68.0",
+  "prefix": "HES-SEED",
+  "contactInbox": "raisulkayesofficial@gmail.com",
+  "regions": ["Benelux", "DACH", "Nordics", "Southern Europe", "UK & Ireland"],
+  "engineerProfile": "HES Base User",
+  "engineerPermissionSet": "HES_Field_Engineer",
+  "engineers": [
+    {
+      "username": "engr1.hes@example.com",
+      "hours": 8,
+      "scheduled": true,
+      "activeIfCreated": true
+    },
+    {
+      "username": "engr2.hes@example.com",
+      "hours": 7,
+      "scheduled": true,
+      "activeIfCreated": false
+    },
+    {
+      "username": "engr3.hes@example.com",
+      "hours": 6,
+      "scheduled": true,
+      "activeIfCreated": false
+    },
+    {
+      "username": "engr4.hes@example.com",
+      "hours": 8,
+      "scheduled": true,
+      "activeIfCreated": false
+    },
+    {
+      "username": "engr5.hes@example.com",
+      "hours": 7,
+      "scheduled": true,
+      "activeIfCreated": false
+    },
+    {
+      "username": "engr6.hes@example.com",
+      "hours": 6,
+      "scheduled": true,
+      "activeIfCreated": false
+    },
+    {
+      "username": "engr7.hes@example.com",
+      "hours": 8,
+      "scheduled": true,
+      "activeIfCreated": false
+    },
+    {
+      "username": "engr8.hes@example.com",
+      "hours": 7,
+      "scheduled": false,
+      "activeIfCreated": false
+    }
+  ],
+  "approvalOwnerUsername": "tpers@hes.com",
+  "approvalManagerUsername": "raisulkayesofficial.dc93afb1b51b@agentforce.com",
+  "setApprovalManagerIfMissing": true,
+  "volumes": {
+    "accounts": 25,
+    "contacts": 60,
+    "products": 8,
+    "equipment": 120,
+    "plans": 30,
+    "opportunities": 40,
+    "cases": 250
+  },
+  "articles": [
+    {
+      "slug": "chiller-low-flow",
+      "title": "Chiller low-flow alarm",
+      "body": "Check that isolation valves are open and the strainer is clean. Record the flow reading and alarm code. Stop the unit if flow remains below the equipment manual's minimum and request qualified service."
+    },
+    {
+      "slug": "compressor-pressure",
+      "title": "Compressor pressure loss",
+      "body": "Record inlet and outlet pressure under normal demand. Check accessible connections for signs of leakage without opening pressurised equipment. Isolate the unit according to the site procedure before qualified repairs."
+    },
+    {
+      "slug": "dryer-condensate",
+      "title": "Air dryer condensate checks",
+      "body": "Inspect the condensate drain indicator and record dew-point readings. Report persistent moisture or a blocked drain. Follow the manufacturer isolation procedure before maintenance."
+    },
+    {
+      "slug": "tower-water",
+      "title": "Cooling tower water readings",
+      "body": "Record water temperature and the latest site water-treatment readings. Refer unusual readings to the responsible water-treatment specialist. Do not change treatment dosing without authorisation."
+    },
+    {
+      "slug": "serial-number",
+      "title": "Find the equipment serial number",
+      "body": "Read the manufacturer nameplate without removing guards. Include the serial number, model and site postcode in a service request. A photograph of the visible nameplate can help identify the unit."
+    },
+    {
+      "slug": "service-request",
+      "title": "Prepare a technical service request",
+      "body": "Provide the equipment serial number, site location, fault symptoms and alarm code. Explain when the issue started and whether the unit is running. Include a contact who can arrange safe site access."
+    },
+    {
+      "slug": "coverage-check",
+      "title": "Check service coverage",
+      "body": "Open the equipment record and review its current coverage position. Check the linked plan and effective coverage dates. Ask the service team to resolve any mismatch before promising covered work."
+    },
+    {
+      "slug": "invoice-query",
+      "title": "Raise an invoice query",
+      "body": "Include the invoice reference, account name and the line being queried. Explain the expected correction. Send the query to the billing team and keep technical fault details in a separate service case."
+    },
+    {
+      "slug": "site-access",
+      "title": "Prepare for an engineer visit",
+      "body": "Confirm the site address, access hours and site contact. Share induction and permit requirements with the dispatcher. Arrange authorised isolation and safe access before work starts."
+    },
+    {
+      "slug": "post-service",
+      "title": "Record a completed service visit",
+      "body": "Record the work performed, observations and any follow-up recommendation. Confirm that the responsible site contact received the service findings. Close the case only when the required closure details are complete."
+    }
+  ]
+}
