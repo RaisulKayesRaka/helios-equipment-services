@@ -1,0 +1,14 @@
+{
+  "required" : [ "serialNumber" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "serialNumber" : {
+      "title" : "Serial Number",
+      "description" : "Exact equipment serial number supplied by the user. Ask for it when missing; never guess.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

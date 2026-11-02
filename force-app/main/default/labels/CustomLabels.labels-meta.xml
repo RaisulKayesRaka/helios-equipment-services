@@ -121,4 +121,44 @@ Helios Equipment Services</value>
         <shortDescription>AI Reply Unavailable</shortDescription>
         <value>The reply draft could not be generated. Please try again later.</value>
     </labels>
+    <labels>
+        <fullName>AI_Coverage_Serial_Required</fullName>
+        <categories>AI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AI Coverage Serial Required</shortDescription>
+        <value>Please provide the equipment serial number.</value>
+    </labels>
+    <labels>
+        <fullName>AI_Coverage_Unavailable</fullName>
+        <categories>AI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AI Coverage Unavailable</shortDescription>
+        <value>No coverage information is available for this serial number from the records you can access.</value>
+    </labels>
+    <labels>
+        <fullName>AI_Coverage_Covered</fullName>
+        <categories>AI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AI Coverage Covered</shortDescription>
+        <value>Covered</value>
+    </labels>
+    <labels>
+        <fullName>AI_Coverage_Expired</fullName>
+        <categories>AI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AI Coverage Expired</shortDescription>
+        <value>Expired</value>
+    </labels>
+    <labels>
+        <fullName>AI_Coverage_Not_Covered</fullName>
+        <categories>AI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AI Coverage Not Covered</shortDescription>
+        <value>Not Covered</value>
+    </labels>
 </CustomLabels>

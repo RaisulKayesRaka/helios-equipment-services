@@ -26,6 +26,14 @@
         <apexClass>CaseSchedulingServiceTest</apexClass>
         <enabled>false</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>EquipmentCoverageAction</apexClass>
+        <enabled>false</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>EquipmentCoverageActionTest</apexClass>
+        <enabled>false</enabled>
+    </classAccesses>
     <custom>true</custom>
     <description>Minimal baseline profile for every HES user. All persona access comes from permission sets.</description>
     <fieldPermissions>

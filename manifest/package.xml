@@ -101,6 +101,7 @@
         <members>HES_Field_Engineer</members>
         <members>HES_Service_Manager</members>
         <members>HES_Data_Load_Bypass</members>
+        <members>HES_Coverage_Lookup</members>
         <name>PermissionSet</name>
     </types>
     <types>
@@ -259,11 +260,13 @@
     <types>
         <members>HES_Support_Agent#2</members>
         <members>HES_Support_Agent#4</members>
+        <members>HES_Support_Agent#5</members>
         <name>AiAgentDefinitionVersion</name>
     </types>
     <types>
         <members>HES_Support_Agent_2</members>
         <members>HES_Support_Agent_4</members>
+        <members>HES_Support_Agent_5</members>
         <name>AiAuthoringBundle</name>
     </types>
     <version>68.0</version>
